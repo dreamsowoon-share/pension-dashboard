@@ -374,7 +374,7 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
   .grp{padding:0 9px 10px}
 }
 </style></head><body>
-<script>window.__STORE_KEY__="pension_app_share2_v1";window.__BLANK_START__=true;window.__VER__={"v": "v31.86", "built": "2026-12-06 20:02", "variant": "share2", "web": "https://dreamsowoon-share.github.io/pension-dashboard/", "recent": [{"v": "v31.86", "t": "🏦 DC형 퇴직금 «입금 내역을 아십니까?» 모름 / 앎", "d": "2026-12-06"}, {"v": "v31.85", "t": "📐 1-1 제목 «다음 줄»에 1-1-1 칸 이름", "d": "2026-12-06"}, {"v": "v31.84", "t": "🗂️ 2부·3부도 카드로 · 1-1 밑칸 · 1-2 성장·배당 분배율 · 1-3 배우자 따로", "d": "2026-12-06"}, {"v": "v31.83", "t": "🗂️ 1부를 카드로 나눔 · 💯 1-3 분배율 정하기", "d": "2026-12-06"}, {"v": "v31.82", "t": "🏷️ 자리만 빌린 «기타» 칸은 원래 자산군 이름으로", "d": "2026-11-27"}, {"v": "v31.81", "t": "🧹 빈 칸으로 시작 · 2-1-1 «이미 충분» 오판 바로잡기", "d": "2026-10-25"}, {"v": "v31.80", "t": "🏢 3-3 일하는 해 = 직장가입자 · 요약 피부양자 기준 해", "d": "2026-10-24"}, {"v": "v31.79", "t": "🔧 모아 둔 «바꿀 것» 6가지", "d": "2026-10-24"}]};</script>
+<script>window.__STORE_KEY__="pension_app_share2_v1";window.__BLANK_START__=true;window.__VER__={"v": "v31.87", "built": "2026-12-06 20:24", "variant": "share2", "web": "https://dreamsowoon-share.github.io/pension-dashboard/", "recent": [{"v": "v31.87", "t": "🏢 3-4 일하는 해 = 직장가입자", "d": "2026-12-06"}, {"v": "v31.86", "t": "🏦 DC형 퇴직금 «입금 내역을 아십니까?» 모름 / 앎", "d": "2026-12-06"}, {"v": "v31.85", "t": "📐 1-1 제목 «다음 줄»에 1-1-1 칸 이름", "d": "2026-12-06"}, {"v": "v31.84", "t": "🗂️ 2부·3부도 카드로 · 1-1 밑칸 · 1-2 성장·배당 분배율 · 1-3 배우자 따로", "d": "2026-12-06"}, {"v": "v31.83", "t": "🗂️ 1부를 카드로 나눔 · 💯 1-3 분배율 정하기", "d": "2026-12-06"}, {"v": "v31.82", "t": "🏷️ 자리만 빌린 «기타» 칸은 원래 자산군 이름으로", "d": "2026-11-27"}, {"v": "v31.81", "t": "🧹 빈 칸으로 시작 · 2-1-1 «이미 충분» 오판 바로잡기", "d": "2026-10-25"}, {"v": "v31.80", "t": "🏢 3-3 일하는 해 = 직장가입자 · 요약 피부양자 기준 해", "d": "2026-10-24"}]};</script>
 <script>(function(){try{var t=localStorage.getItem(window.__STORE_KEY__+'_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script>
 (function(){
@@ -401,7 +401,7 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 <div id="diagmsg" class="mute" style="font-size:12.5px;margin-top:6px;word-break:break-all"></div></div>
 <h1>💰 연금관리, 누구나 노력하면 할 수 있다!</h1>
 <div class="sub">입력값은 <b>각자의 PC나 핸드폰에만</b> 저장되고, <b>다른 사람은 볼 수 없습니다</b><br>
-<span style="background:#4f9cf922;border:1px solid #4f9cf9;color:#4f9cf9;border-radius:5px;padding:2px 9px;font-size:12px;font-weight:700;display:inline-block;margin:5px 6px 0 0">📤 공유2 · 배포용</span><span class="verline"><b>v31.86</b> &middot; 2026-12-06 20:02 업그레이드되었습니다</span>
+<span style="background:#4f9cf922;border:1px solid #4f9cf9;color:#4f9cf9;border-radius:5px;padding:2px 9px;font-size:12px;font-weight:700;display:inline-block;margin:5px 6px 0 0">📤 공유2 · 배포용</span><span class="verline"><b>v31.87</b> &middot; 2026-12-06 20:24 업그레이드되었습니다</span>
 <button class="tbtn" id="verbtn" type="button">📋 바뀐 내용 보기</button>
 <span class="themeseg" role="group" aria-label="화면 밝기"><button class="tbtn" id="theme_dark" type="button">🌙 어둡게</button><button class="tbtn" id="theme_light" type="button">☀️ 밝게</button></span>
 <button class="tbtn" id="themebtn" type="button" hidden>🌙 어두운 화면</button>
@@ -3213,7 +3213,28 @@ function hiAgeLine(r){
   return t;
 }
 function hiYearHTML(first, d){
-  let h = `<div class="card mute" style="font-size:12.5px"><b>두 단계로 나뉩니다</b> —
+  let h = '';
+  if (first.applies === 'W' && first.w){
+    const W = first.w, wk = Object.keys(W.detail || {});
+    const nm = k => esc(((first.per || {})[k] || {}).name || (k === 'a' ? '본인' : '배우자'));
+    const nonW = ['a','b'].filter(k => wk.indexOf(k) < 0 && d[k] && d[k].birth_year >= 1900);
+    let li = wk.map(k => {
+      const x = W.detail[k];
+      return `<li><b>${nm(k)}</b> — 🏢 <b>직장가입자</b> · 피부양자 판정 대상 아님 · 직장 건보료 연 <b>${won(x.annual)}원</b>`
+        + ` <span class="mute">(보수 ${won(x.wage)}원 × 보험료율 ÷ 2 — 나머지 절반은 회사`
+        + (x.extra_premium > 0 ? ` ＋ 보수 외 소득 몫 ${won(x.extra_premium)}원` : '') + `)</span></li>`;
+    }).join('');
+    li += nonW.map(k => first.dep && first.dep.maintains
+      ? `<li><b>${nm(k)}</b> — ✅ 직장인(${wk.map(nm).join('·')}) 밑 <b>피부양자 등재 가능</b> · 0원</li>`
+      : `<li><b>${nm(k)}</b> — ❌ 피부양자 등재 불가 → 지역보험료 연 <b>${won(W.non_workplace_region)}원</b>`
+        + ` <span class="mute">(${esc((first.dep && first.dep.reason) || '요건 미달')})</span></li>`).join('');
+    h += `<div class="card ok" id="hi_work_card"><b>🏢 ${first.year}년은 직장가입자 — 직장 건강보험료 납부 중</b><br>`
+      + `<span class="mute">근로소득이 있고 아직 퇴직 전인 해입니다 · 퇴직 뒤 해를 고르면 피부양자 판정이 나옵니다</span>`
+      + `<ul style="margin:8px 0">${li}</ul><b>가구 건보료 연 ${won(W.hi)}원</b> (월 ${won(Math.round(W.hi / 12))}원)</div>`
+      + `<div class="mute" style="font-size:12px;margin:4px 0 8px">아래 «금융소득 절벽»·«판정소득 내역»은 `
+      + `<b>퇴직 뒤 피부양자 판정을 미리 보는 참고</b>입니다.</div>`;
+  } else {
+  h += `<div class="card mute" style="font-size:12.5px"><b>두 단계로 나뉩니다</b> —
     ① 위 「판정 방식」은 <b>얹힐 대상이 누구인지</b>만 정합니다(구조).
     ② 실제 등재 가능 여부는 <b>소득·재산 요건</b>으로 여기서 판정합니다(결과).<br>
     방식이 정해졌다고 등재가 되는 게 아니라, <b>두 단계를 다 통과해야</b> 건보료가 0원이 됩니다.</div>`;
@@ -3238,6 +3259,7 @@ function hiYearHTML(first, d){
         <td><b>${won(first.b.net)}원</b></td></tr></table>
       <b>등재 여부에 따라 연 ${won(first.ab_diff)}원 차이</b>가 납니다.</div>`;
   }
+  }   
 
   // 금융소득 절벽
   let cliff = '';
@@ -3331,6 +3353,12 @@ function regYearHTML(first){
     </table>
     <span class="mute">재산 점수는 실제 60구간 등급표인데 여기선 선형 근사입니다.
     ${rg.grace_expired?'탈락 경감제도는 만료 연도 이후라 미적용했습니다.':''}</span></div>`;
+  if (first.applies === 'W' && first.w){
+    h = `<div class="card ok" id="reg_work_note" style="font-size:12.5px">🏢 <b>${first.year}년은 직장가입자</b>라 아래 지역보험료는 `
+      + (first.w.non_workplace_region > 0
+         ? `직장 다니지 않는 가족(피부양자 등재 불가)이 내는 몫으로만 셉니다 — 연 <b>${won(first.w.non_workplace_region)}원</b>.`
+         : `<b>내지 않습니다</b> — 퇴직 뒤 지역가입자가 되면 얼마일지 미리 보는 참고입니다.`) + `</div>` + h;
+  }
   return h;
 }
 function render(sim, d){
