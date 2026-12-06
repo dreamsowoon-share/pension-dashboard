@@ -321,6 +321,20 @@ font-family:inherit;position:relative;transition:transform .08s,border-color .12
 #part1[data-sub="4"] [data-s1]:not([data-s1~="4"]){display:none}
 #part1[data-sub="5"] [data-s1]:not([data-s1~="5"]){display:none}
 #part1[data-sub="6"] [data-s1]:not([data-s1~="6"]){display:none}
+#part1[data-sub="7"] [data-s1]:not([data-s1~="7"]){display:none}
+.p1hub.p1tree{display:flex;flex-direction:column;gap:10px}
+.p1subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;
+margin:-2px 0 4px 18px;padding-left:12px;border-left:3px solid var(--line)}
+.p1card.p1sub{padding:11px 34px 11px 14px;border-left-width:4px}
+.p1card.p1sub .pt{font-size:17px;margin:2px 0 4px}
+.p1card.p1sub .pd{font-size:12.5px}
+.p1card.p1c3{--g:var(--a-np)}
+.pgrid.pgrid1{grid-template-columns:1fr}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.subnav button{font-size:12.5px;padding:4px 11px;border-radius:999px}
+.subnav .subback{background:var(--oi);color:var(--on-accent);border-color:var(--oi);font-weight:700}
+.subnav button.on{border-color:var(--oi);box-shadow:inset 0 0 0 1px var(--oi);font-weight:700}
+.p2hub .p1card{--g:var(--up)}.p4hub .p1card{--g:var(--a-wd)}
 .h-p1{--g:var(--oi);--gbg:var(--t-goal)}.h-p2{--g:var(--up);--gbg:var(--t-sv)}
 .h-p3{--g:var(--a-ret);--gbg:var(--t-ret)}.h-p4{--g:var(--a-wd);--gbg:var(--t-wd)}
 .h-p9{--g:var(--mute);--gbg:var(--surf1)}
@@ -352,13 +366,14 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 }
 @media(max-width:760px){
   .pgrid{grid-template-columns:1fr}
+  .p1subs{grid-template-columns:1fr;margin-left:10px;padding-left:8px}
   .row2{grid-template-columns:1fr}
   body{padding:14px 10px}
   .pbody{padding:9px 9px 2px}
   .grp{padding:0 9px 10px}
 }
 </style></head><body>
-<script>window.__STORE_KEY__="pension_app_share2_v1";window.__BLANK_START__=true;window.__VER__={"v": "v31.83", "built": "2026-12-06 17:51", "variant": "share2", "web": "https://dreamsowoon-share.github.io/pension-dashboard/", "recent": [{"v": "v31.83", "t": "🗂️ 1부를 카드로 나눔 · 💯 1-3 분배율 정하기", "d": "2026-12-06"}, {"v": "v31.82", "t": "🏷️ 자리만 빌린 «기타» 칸은 원래 자산군 이름으로", "d": "2026-11-27"}, {"v": "v31.81", "t": "🧹 빈 칸으로 시작 · 2-1-1 «이미 충분» 오판 바로잡기", "d": "2026-10-25"}, {"v": "v31.80", "t": "🏢 3-3 일하는 해 = 직장가입자 · 요약 피부양자 기준 해", "d": "2026-10-24"}, {"v": "v31.79", "t": "🔧 모아 둔 «바꿀 것» 6가지", "d": "2026-10-24"}, {"v": "v31.78", "t": "🛠️ 나만의 포트폴리오: 담을 계좌 고르기 → 계좌별 표에서 비중·🗑 제거·자산군 파이", "d": "2026-10-24"}, {"v": "v31.77", "t": "🧭 나의 성향 파악하기를 1부 「1-2」로", "d": "2026-10-06"}, {"v": "v31.76", "t": "🧭 나의 성향 파악하기 · ACE 연금 전략 4종", "d": "2026-10-06"}]};</script>
+<script>window.__STORE_KEY__="pension_app_share2_v1";window.__BLANK_START__=true;window.__VER__={"v": "v31.84", "built": "2026-12-06 19:22", "variant": "share2", "web": "https://dreamsowoon-share.github.io/pension-dashboard/", "recent": [{"v": "v31.84", "t": "🗂️ 2부·3부도 카드로 · 1-1 밑칸 · 1-2 성장·배당 분배율 · 1-3 배우자 따로", "d": "2026-12-06"}, {"v": "v31.83", "t": "🗂️ 1부를 카드로 나눔 · 💯 1-3 분배율 정하기", "d": "2026-12-06"}, {"v": "v31.82", "t": "🏷️ 자리만 빌린 «기타» 칸은 원래 자산군 이름으로", "d": "2026-11-27"}, {"v": "v31.81", "t": "🧹 빈 칸으로 시작 · 2-1-1 «이미 충분» 오판 바로잡기", "d": "2026-10-25"}, {"v": "v31.80", "t": "🏢 3-3 일하는 해 = 직장가입자 · 요약 피부양자 기준 해", "d": "2026-10-24"}, {"v": "v31.79", "t": "🔧 모아 둔 «바꿀 것» 6가지", "d": "2026-10-24"}, {"v": "v31.78", "t": "🛠️ 나만의 포트폴리오: 담을 계좌 고르기 → 계좌별 표에서 비중·🗑 제거·자산군 파이", "d": "2026-10-24"}, {"v": "v31.77", "t": "🧭 나의 성향 파악하기를 1부 「1-2」로", "d": "2026-10-06"}]};</script>
 <script>(function(){try{var t=localStorage.getItem(window.__STORE_KEY__+'_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script>
 (function(){
@@ -385,41 +400,44 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 <div id="diagmsg" class="mute" style="font-size:12.5px;margin-top:6px;word-break:break-all"></div></div>
 <h1>💰 연금관리, 누구나 노력하면 할 수 있다!</h1>
 <div class="sub">입력값은 <b>각자의 PC나 핸드폰에만</b> 저장되고, <b>다른 사람은 볼 수 없습니다</b><br>
-<span style="background:#4f9cf922;border:1px solid #4f9cf9;color:#4f9cf9;border-radius:5px;padding:2px 9px;font-size:12px;font-weight:700;display:inline-block;margin:5px 6px 0 0">📤 공유2 · 배포용</span><span class="verline"><b>v31.83</b> &middot; 2026-12-06 17:51 업그레이드되었습니다</span>
+<span style="background:#4f9cf922;border:1px solid #4f9cf9;color:#4f9cf9;border-radius:5px;padding:2px 9px;font-size:12px;font-weight:700;display:inline-block;margin:5px 6px 0 0">📤 공유2 · 배포용</span><span class="verline"><b>v31.84</b> &middot; 2026-12-06 19:22 업그레이드되었습니다</span>
 <button class="tbtn" id="verbtn" type="button">📋 바뀐 내용 보기</button>
 <span class="themeseg" role="group" aria-label="화면 밝기"><button class="tbtn" id="theme_dark" type="button">🌙 어둡게</button><button class="tbtn" id="theme_light" type="button">☀️ 밝게</button></span>
 <button class="tbtn" id="themebtn" type="button" hidden>🌙 어두운 화면</button>
 <div id="verpanel" class="card" hidden style="margin-top:8px;font-size:12.5px"></div></div>
 
-<div id="hub" class="hub"><div class="hubgrid"><button class="hubcard h-p1" data-go="1"><div class="hleft"><div class="hnum">1부</div><div class="httl">현재 상황 파악하기</div></div><div class="hright"><div class="hdesc"></div><div class="hitem">1-1 내 정보 입력(기본·국민연금 / 연금저축·IRP / 소득 / 부동산·건보료) · 1-2 나의 성향 파악하기 · 1-3 분배율 정하기</div></div></button><button class="hubcard h-p2" data-go="2"><div class="hleft"><div class="hnum">2부</div><div class="httl">모으기와 불리기</div></div><div class="hright"><div class="hdesc">매달 얼마씩 넣고, 무엇을 어떤 비중으로 사서 굴릴지 정합니다</div><div class="hitem">2-1 돈을 모아 봅시다 · 2-2 ETF 고르기 · 2-3 포트폴리오 &amp; 실전 매매 · 2-4 실제 계획 · 2-5 결과 확인</div></div></button><button class="hubcard h-p4" data-go="4"><div class="hleft"><div class="hnum">3부</div><div class="httl">연금 찾기</div></div><div class="hright"><div class="hdesc">만 55세부터 꺼내는 단계 — 언제 열지, 세금·건보료, 계좌가 마르는 시점</div><div class="hitem">3-1 55세 연금개시 가이드 · 3-2 퇴직소득세 · 3-3 건보료·피부양자 판정 · 3-4~3-5 건보료 · 3-6 현금흐름 · 3-7 세금 · 3-8 소진 · 3-9 잔액</div></div></button></div><div class="btns" id="hubctl"><button id="hub_home" class="hubbtn">⌂ 처음 화면<small>1~3부 카드로 돌아갑니다</small></button><button id="hub_all" class="hubbtn">전체 보기<small>1~3부를 한 화면에 모두 펼칩니다</small></button><button class="hubcard-lite hubbtn" data-go="9">부록<small>확인이 필요한 가정값 · 쉽게 풀어보기</small></button></div><div class="mute" id="hubhint" style="font-size:12.5px;margin-top:8px"><b>무엇부터 할까요?</b> — 처음이면 <b class="c-goal">1부</b>부터 채우십시오. 1부의 값이 2·3부 계산에 그대로 쓰입니다.</div></div>
+<div id="hub" class="hub"><div class="hubgrid"><button class="hubcard h-p1" data-go="1"><div class="hleft"><div class="hnum">1부</div><div class="httl">현재 상황 파악하기</div></div><div class="hright"><div class="hdesc"></div><div class="hitem">1-1 내 정보 입력(1-1-1 기본·국민연금 / 1-1-2 연금저축·IRP / 1-1-3 소득 / 1-1-4 부동산·건보료) · 1-2 성장·배당 분배율 정하기 · 1-3 배우자 정보 입력</div></div></button><button class="hubcard h-p2" data-go="2"><div class="hleft"><div class="hnum">2부</div><div class="httl">모으기와 불리기</div></div><div class="hright"><div class="hdesc">매달 얼마씩 넣고, 무엇을 어떤 비중으로 사서 굴릴지 정합니다</div><div class="hitem">2-1 돈을 모아 봅시다 · 2-2 ETF 고르기 · 2-3 포트폴리오 &amp; 실전 매매 · 2-4 실제 계획 · 2-5 결과 확인</div></div></button><button class="hubcard h-p4" data-go="4"><div class="hleft"><div class="hnum">3부</div><div class="httl">연금 찾기</div></div><div class="hright"><div class="hdesc">만 55세부터 꺼내는 단계 — 언제 열지, 세금·건보료, 계좌가 마르는 시점</div><div class="hitem">3-1 55세 연금개시 가이드 · 3-2 퇴직소득세 · 3-3 건보료·피부양자 판정 · 3-4~3-5 건보료 · 3-6 현금흐름 · 3-7 세금 · 3-8 소진 · 3-9 잔액</div></div></button></div><div class="btns" id="hubctl"><button id="hub_home" class="hubbtn">⌂ 처음 화면<small>1~3부 카드로 돌아갑니다</small></button><button id="hub_all" class="hubbtn">전체 보기<small>1~3부를 한 화면에 모두 펼칩니다</small></button><button class="hubcard-lite hubbtn" data-go="9">부록<small>확인이 필요한 가정값 · 쉽게 풀어보기</small></button></div><div class="mute" id="hubhint" style="font-size:12.5px;margin-top:8px"><b>무엇부터 할까요?</b> — 처음이면 <b class="c-goal">1부</b>부터 채우십시오. 1부의 값이 2·3부 계산에 그대로 쓰입니다.</div></div>
 
 <section class="part" id="part1" data-part="1">
 <div class="phd h-p1"><b>1부 · 현재 상황 파악하기</b></div>
 
-<div class="p1hub" id="p1hub" data-s1="0">
-  <div class="p1grp">1-1 내 정보 입력 <small>넷으로 나눴습니다 &mdash; 차례대로 채우십시오</small></div>
-  <button type="button" class="p1card" data-p1="1"><div class="pn">1-1-1</div><div class="pt">👤 기본 · 국민연금</div>
+
+<div class="p1hub p1tree" id="p1hub" data-s1="0">
+  <button type="button" class="p1card" data-p1="1"><div class="pn">1-1</div><div class="pt">👤 내 정보 입력</div>
+    <div class="pd">본인 정보 &mdash; 아래 네 칸을 차례대로 채우십시오 (누르면 1-1-1 부터)</div></button>
+  <div class="p1subs">
+  <button type="button" class="p1card p1sub" data-p1="1"><div class="pn">1-1-1</div><div class="pt">👤 기본 · 국민연금</div>
     <div class="pd">이름·출생연도 · 월 목표 · 국민연금 월 수령액·수급 나이</div></button>
-  <button type="button" class="p1card" data-p1="2"><div class="pn">1-1-2</div><div class="pt">🌱 연금저축 · IRP</div>
+  <button type="button" class="p1card p1sub" data-p1="2"><div class="pn">1-1-2</div><div class="pt">🌱 연금저축 · IRP</div>
     <div class="pd">연금저축·IRP·ISA·퇴직연금·일반 계좌 · 희망 수익률 · 인출 계획</div></button>
-  <button type="button" class="p1card" data-p1="3"><div class="pn">1-1-3</div><div class="pt">💰 소득</div>
+  <button type="button" class="p1card p1sub" data-p1="3"><div class="pn">1-1-3</div><div class="pt">💰 소득</div>
     <div class="pd">연금이 아닌 소득(배당·이자·사업·근로) &mdash; 퇴직 전 · 퇴직 후</div></button>
-  <button type="button" class="p1card" data-p1="4"><div class="pn">1-1-4</div><div class="pt">🏠 부동산 · 건보료</div>
+  <button type="button" class="p1card p1sub" data-p1="4"><div class="pn">1-1-4</div><div class="pt">🏠 부동산 · 건보료</div>
     <div class="pd">부동산 공시가격·지분 · 직장가입자·사업자 · 피부양자 판정 · 건보료 갈림길</div></button>
-  <div class="p1grp">1-2 · 1-3 전략 정하기</div>
-  <button type="button" class="p1card p1c2" data-p1="5"><div class="pn">1-2</div><div class="pt">🧭 나의 성향 파악하기</div>
-    <div class="pd">질문 3개 &rarr; ACE 전략 4가지(올웨더·인컴·코어+위성·Growth) 중 하나</div></button>
-  <button type="button" class="p1card p1c2" data-p1="6"><div class="pn">1-3</div><div class="pt">💯 분배율 정하기</div>
+  </div>
+  <button type="button" class="p1card p1c2" data-p1="6"><div class="pn">1-2</div><div class="pt">💯 성장·배당 분배율 정하기</div>
     <div class="pd">질문 3개 &rarr; 분배율 8% 공격형 · 6% 균형형 · 4% 성장형 중 하나</div></button>
+  <button type="button" class="p1card p1c3" data-p1="7"><div class="pn">1-3</div><div class="pt">👫 배우자 정보 입력</div>
+    <div class="pd">배우자의 기본·국민연금·계좌·소득·부동산 지분 &mdash; 배우자가 없으면 비워 두십시오</div></button>
 </div>
-<div class="p1nav" id="p1nav" data-s1="1 2 3 4 5 6">
+<div class="p1nav" id="p1nav" data-s1="1 2 3 4 6 7">
   <button type="button" class="p1back" data-p1="hub">&larr; 1부 카드로</button>
   <button type="button" class="p1chip" data-p1="1">1-1-1 기본·국민연금</button>
   <button type="button" class="p1chip" data-p1="2">1-1-2 연금저축·IRP</button>
   <button type="button" class="p1chip" data-p1="3">1-1-3 소득</button>
   <button type="button" class="p1chip" data-p1="4">1-1-4 부동산·건보료</button>
-  <button type="button" class="p1chip" data-p1="5">1-2 성향</button>
-  <button type="button" class="p1chip" data-p1="6">1-3 분배율</button>
+  <button type="button" class="p1chip" data-p1="6">1-2 분배율</button>
+  <button type="button" class="p1chip" data-p1="7">1-3 배우자</button>
 </div>
 
 <div class="btns" id="fresh_row" data-s1="0" style="margin:0 0 10px">
@@ -435,7 +453,7 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
   <b class="g-inc">💰 그 밖의 소득</b>
   <span class="mute" style="align-self:center">— 아래 결과 표에서도 <b>같은 색</b>으로 표시됩니다</span>
 </div>
-<div class="pgrid" data-s1="1 2 3"><div class="pcard"><div class="phead">본인</div><div class="pbody"><div class="grp g-base" data-s1="1"><div class="gh">👤 기본</div><div class="pf"><label>이름</label><input type="text" id="a_name"><label>출생연도</label><input type="number" step="1" id="a_birth_year" placeholder="0"><label>출생월</label><input type="number" step="1" id="a_birth_month" placeholder="0"></div></div><div class="grp g-goal" data-s1="1"><div class="gh">🎯 목표<span>얼마가 필요한가</span></div><div class="pf"><label>월 목표<small>매달 쓸 생활비 총액 · 권장 최저선 300만원</small></label><input type="text" inputmode="numeric" class="money" id="a_goal" placeholder="0"></div></div><div class="grp g-np" data-s1="1"><div class="gh">🏛️ 국민연금<span>목표를 채우는 ① · 나라에서 주는 돈</span></div><div class="pf"><label>월 수령액<small>공단 조회값 · 월 기준</small></label><input type="text" inputmode="numeric" class="money" id="a_np_monthly" placeholder="0"><label>예상 연금액 확인<small>새 창 · 입력값은 안 보냄</small></label><div style="font-size:12.5px;padding-top:4px"><a href="https://csa.nps.or.kr/ohkd/ntpsidnty/anpninq/UHKD7101M0.do" target="_blank" rel="noopener noreferrer">🔗 예상연금조회(내 국민연금 월 수령액)</a> <span class="mute">· 로그인 필요 · </span><a href="https://csa.nps.or.kr/ohkd/ntpsidnty/anpnctng/UHKD7701M0.do" target="_blank" rel="noopener noreferrer" style="font-size:11.5px">로그인 없이: 예상연금 모의계산</a></div><label>법정 수급 나이<small>출생연도로 자동</small></label><div id="a_np_age_view" class="mute" style="font-size:12px;padding-top:4px">출생연도를 넣으면 판정합니다</div><label>수급 개시 나이<small>자동 · 고칠 수 있음</small></label><div><input type="number" step="1" id="a_np_start_age" placeholder="0"><div id="a_np_start_note" class="mute" style="font-size:11.5px"></div></div><label>조기 수령<small>1년당 −6% <b>평생 감액</b> · 연기와 동시 불가</small></label><select id="a_np_early"><option value="0">안 함</option><option value="1">1년 당겨 받기 (−6%)</option><option value="2">2년 당겨 받기 (−12%)</option><option value="3">3년 당겨 받기 (−18%)</option><option value="4">4년 당겨 받기 (−24%)</option><option value="5">5년 당겨 받기 (−30%)</option></select><label>지금 받을 비율<small>나머지는 연기 → 연 7.2% 증액</small></label><select id="a_np_pct"><option value="100">100%</option><option value="90">90%</option><option value="80">80%</option><option value="70">70%</option><option value="60">60%</option><option value="50">50%</option></select><label>연기 기간<small>연기분은 이 기간 뒤 합산 지급</small></label><select id="a_np_defer"><option value="0">0년</option><option value="1">1년</option><option value="2">2년</option><option value="3">3년</option><option value="4">4년</option><option value="5">5년</option></select></div></div><div class="grp g-sv" data-s1="2"><div class="gh">🌱 연금저축<span>목표를 채우는 ② · 내가 모은 돈</span></div><div class="pf"><label>가입연도<small>계좌를 처음 만든 해 · 5년 요건과 연금수령연차의 기준</small></label><input type="number" step="1" id="a_sv_join" placeholder="0"><label>③ 과세 재원<small>세액공제분 + 그동안의 운용수익</small></label><input type="text" inputmode="numeric" class="money" id="a_sv_tx" placeholder="0"><label>① 비과세 재원<small>세액공제 안 받고 넣은 돈</small></label><input type="text" inputmode="numeric" class="money" id="a_sv_nd" placeholder="0"></div></div><div class="grp g-irp" data-s1="2"><div class="gh">🏢 IRP<span>목표를 채우는 ② · 퇴직금이 들어오는 계좌</span></div><div class="pf"><label>가입연도<small>계좌를 처음 만든 해 · 퇴직금이 들어온 계좌는 5년 요건 면제</small></label><input type="number" step="1" id="a_irp_join" placeholder="0"><label>② 퇴직 재원<small>퇴직금으로 받은 부분</small></label><input type="text" inputmode="numeric" class="money" id="a_irp_rt" placeholder="0"><label>③ 과세 재원<small>세액공제분 + 그동안의 운용수익</small></label><input type="text" inputmode="numeric" class="money" id="a_irp_tx" placeholder="0"><label>① 비과세 재원<small>세액공제 안 받고 넣은 돈</small></label><input type="text" inputmode="numeric" class="money" id="a_irp_nd" placeholder="0"></div></div><div class="grp g-goal" data-s1="2"><div class="gh">🧺 ISA</div><div class="pf"><label>가입연도<small>만기 = 가입 + 3년</small></label><input type="number" step="1" id="a_isa_join" placeholder="0"><label style="grid-column:1/-1">연도별 납입액<small>한도 연 2,000만 · 총 1억</small></label><div class="isayrs" style="grid-column:1/-1"><div><span id="a_isa_yl1" class="mute">1년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y1" placeholder="0"></div><div><span id="a_isa_yl2" class="mute">2년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y2" placeholder="0"></div><div><span id="a_isa_yl3" class="mute">3년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y3" placeholder="0"></div><div><span id="a_isa_yl4" class="mute">4년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y4" placeholder="0"></div><div><span id="a_isa_yl5" class="mute">5년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y5" placeholder="0"></div></div><input type="hidden" class="money" id="a_isa_in"><label>현재 평가액<small>원금 + 수익</small></label><input type="text" inputmode="numeric" class="money" id="a_isa_bal" placeholder="0"><label>만기 때 연금계좌로<small>옮기면 추가 세액공제</small></label><select id="a_isa_move"><option value="1">옮긴다 (연금저축으로)</option><option value="0">안 옮긴다</option></select><label>만기 뒤 다시 가입<small>계속 넣을 계획이면 «예»</small></label><select id="a_isa_again"><option value="0">아니오 — 이번 계좌로 끝</option><option value="1">예 — 만기마다 다시 가입해 계속</option></select><label>&rarr; 다시 가입하면 연 얼마<small>ISA 한도 연 2,000만원</small></label><input type="text" inputmode="numeric" class="money" id="a_isa_again_amt" placeholder="20,000,000"><div id="a_isa_view" class="mute" style="grid-column:1/-1;font-size:12.5px">가입연도와 평가액을 넣으면 계산합니다</div><input type="hidden" id="a_isa_moved"><input type="hidden" id="a_sv_from21"></div></div><div class="grp g-irp" data-s1="2"><div class="gh">🏦 퇴직연금<span>퇴직하면 IRP 로 옮겨집니다</span></div><div class="pf"><label>유형</label><div><select id="a_rp_kind"><option value="dc">DC형 (확정기여)</option><option value="db">DB형 (확정급여)</option></select><input type="checkbox" id="a_rp_db" hidden></div><label id="a_rp_prin_lb">퇴직 원금</label><input type="text" inputmode="numeric" class="money" id="a_rp_prin" placeholder="0"><label id="a_rp_gain_lb">운용수익</label><input type="text" inputmode="numeric" class="money" id="a_rp_gain" placeholder="0"><label id="a_rp_sum_lb">합계</label><div id="a_rp_sum_box"><input type="hidden" class="money" id="a_rp_bal"><div id="a_rp_sum" class="mute" style="font-size:12.5px;padding-top:6px">—</div></div><label>퇴직 예정 나이</label><select id="a_rp_age"><option value="">고르기</option><option value="45">만 45세</option><option value="46">만 46세</option><option value="47">만 47세</option><option value="48">만 48세</option><option value="49">만 49세</option><option value="50">만 50세</option><option value="51">만 51세</option><option value="52">만 52세</option><option value="53">만 53세</option><option value="54">만 54세</option><option value="55">만 55세</option><option value="56">만 56세</option><option value="57">만 57세</option><option value="58">만 58세</option><option value="59">만 59세</option><option value="60">만 60세</option><option value="61">만 61세</option><option value="62">만 62세</option><option value="63">만 63세</option><option value="64">만 64세</option><option value="65">만 65세</option><option value="66">만 66세</option><option value="67">만 67세</option><option value="68">만 68세</option><option value="69">만 69세</option><option value="70">만 70세</option><option value="71">만 71세</option><option value="72">만 72세</option><option value="73">만 73세</option><option value="74">만 74세</option><option value="75">만 75세</option></select><label>퇴직 시 예상액</label><div id="a_rp_view" style="font-size:12.5px;padding-top:6px">금액을 넣으면 계산합니다</div></div></div><div class="grp g-goal" data-s1="2"><div class="gh">💼 일반 계좌<span>연금 계산에는 안 들어갑니다 · 2-3 계좌별 포트폴리오에 씀</span></div><div class="pf"><label>현재 평가액<small>주식·ETF 평가액 + 예수금</small></label><input type="text" inputmode="numeric" class="money" id="a_gen_bal" placeholder="0"></div></div><div class="grp g-ret" data-s1="2"><div class="gh">📈 희망 운용수익률<span>연 %</span></div><div class="pf"><label>연금저축</label><input type="number" step="0.1" id="a_sv_ret" placeholder="0"><label>IRP</label><input type="number" step="0.1" id="a_irp_ret" placeholder="0"><label>퇴직연금<small>퇴직 시 예상액 계산</small></label><input type="number" step="0.1" id="a_rp_ret" placeholder="0"></div></div><div class="grp g-wd" data-s1="2"><div class="gh">💸 인출 계획<span>언제부터 얼마씩 꺼낼 것인가</span></div><div class="pf"><label>연금수령연차<small>자동</small></label><div><input type="hidden" id="a_acc_yi"><div id="a_yi_view" class="mute" style="font-size:12px;padding-top:4px">가입연도를 넣으면 계산합니다</div></div><label>실제 연금 수령 개시 나이</label><select id="a_wd_start"><option value="55">만 55세  (최소)</option><option value="56">만 56세</option><option value="57">만 57세</option><option value="58">만 58세</option><option value="59">만 59세</option><option value="60">만 60세</option><option value="61">만 61세</option><option value="62">만 62세</option><option value="63">만 63세</option><option value="64">만 64세</option><option value="65">만 65세  (국민연금과 함께)</option><option value="66">만 66세</option><option value="67">만 67세</option><option value="68">만 68세</option><option value="69">만 69세</option><option value="70">만 70세</option></select><label>연금 실제 수령연차<small>자동</small></label><div id="a_act_view" class="mute" style="font-size:12px;padding-top:4px">—</div><label>희망 월 인출액<small>퇴직 전 · 두 계좌 합산</small></label><input type="text" inputmode="numeric" class="money" id="a_withdraw_monthly" placeholder="0"><label>퇴직 예상 나이</label><div id="a_rp_age_view" style="font-size:13px;padding-top:4px">—</div><label>월 인출액 · 퇴직 후 국민연금 전<small id="a_wd_after_rng">자동</small></label><input type="text" inputmode="numeric" class="money" id="a_wd_after" placeholder="0"><label>월 인출액 · 국민연금 받은 뒤<small id="a_wd_np_rng">자동</small></label><input type="text" inputmode="numeric" class="money" id="a_wd_np" placeholder="0"><label>어디서 먼저 뺄까<small>계좌 «사이»는 고를 수 있습니다</small></label><select id="a_wd_order"><option value="pro">비례 — 두 계좌 평가액 비율대로</option><option value="sv">연금저축 먼저 — IRP 퇴직금은 아껴 둠</option><option value="irp">IRP 먼저</option></select><details class="fold" style="grid-column:1/-1"><summary>자세히 · 직접 고치기</summary><div class="pf" style="padding:4px 0 8px"><label>자동 계산<small>끄면 위 두 칸을 직접 입력</small></label><div><input type="checkbox" id="a_wd_auto" style="width:auto"><div id="a_wd_auto_view" class="mute" style="font-size:11.5px;margin-top:3px"></div></div><label>퇴직 후에는 다르게<small>「퇴직 후」 칸 사용</small></label><div><input type="checkbox" id="a_after_on" style="width:auto"></div><label>국민연금 나온 뒤 또 다르게<small>「국민연금 뒤」 칸 사용</small></label><div><input type="checkbox" id="a_np_on" style="width:auto"></div><label>실제 수령연차 직접<small>비우면 자동</small></label><input type="number" step="1" min="1" id="a_act_yi" placeholder="자동"><label>가입기간 판정</label><div id="a_join_view" class="mute" style="font-size:12.5px;padding-top:6px">가입연도를 넣으면 여기서 판정합니다</div><div id="a_yi_tbl" style="grid-column:1/-1;font-size:12px"></div></div></details></div></div><div class="grp g-inc" data-s1="3"><div class="gh">💰 그 밖의 소득 &mdash; 퇴직 «전»<span><b>연금이 아닌 소득</b>(배당·이자·사업·근로) &mdash; 목표를 채우는 ③ · <b>월 기준</b>으로 넣으십시오</span></div><div class="pf"><label>배당<small>월 · 일반계좌 · 연금계좌 배당은 여기 아님</small></label><input type="text" inputmode="numeric" class="money" id="a_dividend" placeholder="0"><label>이자<small>월</small></label><input type="text" inputmode="numeric" class="money" id="a_interest" placeholder="0"><label>사업소득<small>월</small></label><input type="text" inputmode="numeric" class="money" id="a_business" placeholder="0"><label>근로소득<small>월</small></label><input type="text" inputmode="numeric" class="money" id="a_earned" placeholder="0"></div></div><div class="grp g-inc" data-s1="3"><div class="gh">🧓 그 밖의 소득 &mdash; 퇴직 «후»<span><b>연금이 아닌 소득</b>(배당·이자·사업·근로) &mdash; <b>「퇴직 후에는 다르게」</b>를 켜야 적용됩니다 · 경계는 <b>퇴직 예정 나이</b></span></div><div class="pf"><label>배당<small>월 · 자산 소득이라 보통 그대로 나옵니다</small></label><input type="text" inputmode="numeric" class="money" id="a_div_after" placeholder="0"><label>이자<small>월</small></label><input type="text" inputmode="numeric" class="money" id="a_int_after" placeholder="0"><label>사업소득<small>월 · 그만두면 비우십시오</small></label><input type="text" inputmode="numeric" class="money" id="a_biz_after" placeholder="0"><label>근로소득<small>월 · 그만두면 비우십시오</small></label><input type="text" inputmode="numeric" class="money" id="a_earn_after" placeholder="0"><label>연 환산 <small>세금·건보료는 «연» 기준으로 판정합니다 &mdash; 퇴직 전/후를 나란히 보여 드립니다</small></label><div id="a_inc_year" class="mute" style="font-size:12.5px;padding-top:6px">—</div></div></div></div></div><div class="pcard"><div class="phead">배우자</div><div class="pbody"><div class="grp g-base" data-s1="1"><div class="gh">👤 기본</div><div class="pf"><label>이름</label><input type="text" id="b_name"><label>출생연도</label><input type="number" step="1" id="b_birth_year" placeholder="0"><label>출생월</label><input type="number" step="1" id="b_birth_month" placeholder="0"></div></div><div class="grp g-goal" data-s1="1"><div class="gh">🎯 목표<span>얼마가 필요한가</span></div><div class="pf"><label>월 목표<small>매달 쓸 생활비 총액 · 권장 최저선 300만원</small></label><input type="text" inputmode="numeric" class="money" id="b_goal" placeholder="0"></div></div><div class="grp g-np" data-s1="1"><div class="gh">🏛️ 국민연금<span>목표를 채우는 ① · 나라에서 주는 돈</span></div><div class="pf"><label>월 수령액<small>공단 조회값 · 월 기준</small></label><input type="text" inputmode="numeric" class="money" id="b_np_monthly" placeholder="0"><label>예상 연금액 확인<small>새 창 · 입력값은 안 보냄</small></label><div style="font-size:12.5px;padding-top:4px"><a href="https://csa.nps.or.kr/ohkd/ntpsidnty/anpninq/UHKD7101M0.do" target="_blank" rel="noopener noreferrer">🔗 예상연금조회(내 국민연금 월 수령액)</a> <span class="mute">· 로그인 필요 · </span><a href="https://csa.nps.or.kr/ohkd/ntpsidnty/anpnctng/UHKD7701M0.do" target="_blank" rel="noopener noreferrer" style="font-size:11.5px">로그인 없이: 예상연금 모의계산</a></div><label>법정 수급 나이<small>출생연도로 자동</small></label><div id="b_np_age_view" class="mute" style="font-size:12px;padding-top:4px">출생연도를 넣으면 판정합니다</div><label>수급 개시 나이<small>자동 · 고칠 수 있음</small></label><div><input type="number" step="1" id="b_np_start_age" placeholder="0"><div id="b_np_start_note" class="mute" style="font-size:11.5px"></div></div><label>조기 수령<small>1년당 −6% <b>평생 감액</b> · 연기와 동시 불가</small></label><select id="b_np_early"><option value="0">안 함</option><option value="1">1년 당겨 받기 (−6%)</option><option value="2">2년 당겨 받기 (−12%)</option><option value="3">3년 당겨 받기 (−18%)</option><option value="4">4년 당겨 받기 (−24%)</option><option value="5">5년 당겨 받기 (−30%)</option></select><label>지금 받을 비율<small>나머지는 연기 → 연 7.2% 증액</small></label><select id="b_np_pct"><option value="100">100%</option><option value="90">90%</option><option value="80">80%</option><option value="70">70%</option><option value="60">60%</option><option value="50">50%</option></select><label>연기 기간<small>연기분은 이 기간 뒤 합산 지급</small></label><select id="b_np_defer"><option value="0">0년</option><option value="1">1년</option><option value="2">2년</option><option value="3">3년</option><option value="4">4년</option><option value="5">5년</option></select></div></div><div class="grp g-sv" data-s1="2"><div class="gh">🌱 연금저축<span>목표를 채우는 ② · 내가 모은 돈</span></div><div class="pf"><label>가입연도<small>계좌를 처음 만든 해 · 5년 요건과 연금수령연차의 기준</small></label><input type="number" step="1" id="b_sv_join" placeholder="0"><label>③ 과세 재원<small>세액공제분 + 그동안의 운용수익</small></label><input type="text" inputmode="numeric" class="money" id="b_sv_tx" placeholder="0"><label>① 비과세 재원<small>세액공제 안 받고 넣은 돈</small></label><input type="text" inputmode="numeric" class="money" id="b_sv_nd" placeholder="0"></div></div><div class="grp g-irp" data-s1="2"><div class="gh">🏢 IRP<span>목표를 채우는 ② · 퇴직금이 들어오는 계좌</span></div><div class="pf"><label>가입연도<small>계좌를 처음 만든 해 · 퇴직금이 들어온 계좌는 5년 요건 면제</small></label><input type="number" step="1" id="b_irp_join" placeholder="0"><label>② 퇴직 재원<small>퇴직금으로 받은 부분</small></label><input type="text" inputmode="numeric" class="money" id="b_irp_rt" placeholder="0"><label>③ 과세 재원<small>세액공제분 + 그동안의 운용수익</small></label><input type="text" inputmode="numeric" class="money" id="b_irp_tx" placeholder="0"><label>① 비과세 재원<small>세액공제 안 받고 넣은 돈</small></label><input type="text" inputmode="numeric" class="money" id="b_irp_nd" placeholder="0"></div></div><div class="grp g-goal" data-s1="2"><div class="gh">🧺 ISA</div><div class="pf"><label>가입연도<small>만기 = 가입 + 3년</small></label><input type="number" step="1" id="b_isa_join" placeholder="0"><label style="grid-column:1/-1">연도별 납입액<small>한도 연 2,000만 · 총 1억</small></label><div class="isayrs" style="grid-column:1/-1"><div><span id="b_isa_yl1" class="mute">1년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y1" placeholder="0"></div><div><span id="b_isa_yl2" class="mute">2년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y2" placeholder="0"></div><div><span id="b_isa_yl3" class="mute">3년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y3" placeholder="0"></div><div><span id="b_isa_yl4" class="mute">4년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y4" placeholder="0"></div><div><span id="b_isa_yl5" class="mute">5년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y5" placeholder="0"></div></div><input type="hidden" class="money" id="b_isa_in"><label>현재 평가액<small>원금 + 수익</small></label><input type="text" inputmode="numeric" class="money" id="b_isa_bal" placeholder="0"><label>만기 때 연금계좌로<small>옮기면 추가 세액공제</small></label><select id="b_isa_move"><option value="1">옮긴다 (연금저축으로)</option><option value="0">안 옮긴다</option></select><label>만기 뒤 다시 가입<small>계속 넣을 계획이면 «예»</small></label><select id="b_isa_again"><option value="0">아니오 — 이번 계좌로 끝</option><option value="1">예 — 만기마다 다시 가입해 계속</option></select><label>&rarr; 다시 가입하면 연 얼마<small>ISA 한도 연 2,000만원</small></label><input type="text" inputmode="numeric" class="money" id="b_isa_again_amt" placeholder="20,000,000"><div id="b_isa_view" class="mute" style="grid-column:1/-1;font-size:12.5px">가입연도와 평가액을 넣으면 계산합니다</div><input type="hidden" id="b_isa_moved"><input type="hidden" id="b_sv_from21"></div></div><div class="grp g-irp" data-s1="2"><div class="gh">🏦 퇴직연금<span>퇴직하면 IRP 로 옮겨집니다</span></div><div class="pf"><label>유형</label><div><select id="b_rp_kind"><option value="dc">DC형 (확정기여)</option><option value="db">DB형 (확정급여)</option></select><input type="checkbox" id="b_rp_db" hidden></div><label id="b_rp_prin_lb">퇴직 원금</label><input type="text" inputmode="numeric" class="money" id="b_rp_prin" placeholder="0"><label id="b_rp_gain_lb">운용수익</label><input type="text" inputmode="numeric" class="money" id="b_rp_gain" placeholder="0"><label id="b_rp_sum_lb">합계</label><div id="b_rp_sum_box"><input type="hidden" class="money" id="b_rp_bal"><div id="b_rp_sum" class="mute" style="font-size:12.5px;padding-top:6px">—</div></div><label>퇴직 예정 나이</label><select id="b_rp_age"><option value="">고르기</option><option value="45">만 45세</option><option value="46">만 46세</option><option value="47">만 47세</option><option value="48">만 48세</option><option value="49">만 49세</option><option value="50">만 50세</option><option value="51">만 51세</option><option value="52">만 52세</option><option value="53">만 53세</option><option value="54">만 54세</option><option value="55">만 55세</option><option value="56">만 56세</option><option value="57">만 57세</option><option value="58">만 58세</option><option value="59">만 59세</option><option value="60">만 60세</option><option value="61">만 61세</option><option value="62">만 62세</option><option value="63">만 63세</option><option value="64">만 64세</option><option value="65">만 65세</option><option value="66">만 66세</option><option value="67">만 67세</option><option value="68">만 68세</option><option value="69">만 69세</option><option value="70">만 70세</option><option value="71">만 71세</option><option value="72">만 72세</option><option value="73">만 73세</option><option value="74">만 74세</option><option value="75">만 75세</option></select><label>퇴직 시 예상액</label><div id="b_rp_view" style="font-size:12.5px;padding-top:6px">금액을 넣으면 계산합니다</div></div></div><div class="grp g-goal" data-s1="2"><div class="gh">💼 일반 계좌<span>연금 계산에는 안 들어갑니다 · 2-3 계좌별 포트폴리오에 씀</span></div><div class="pf"><label>현재 평가액<small>주식·ETF 평가액 + 예수금</small></label><input type="text" inputmode="numeric" class="money" id="b_gen_bal" placeholder="0"></div></div><div class="grp g-ret" data-s1="2"><div class="gh">📈 희망 운용수익률<span>연 %</span></div><div class="pf"><label>연금저축</label><input type="number" step="0.1" id="b_sv_ret" placeholder="0"><label>IRP</label><input type="number" step="0.1" id="b_irp_ret" placeholder="0"><label>퇴직연금<small>퇴직 시 예상액 계산</small></label><input type="number" step="0.1" id="b_rp_ret" placeholder="0"></div></div><div class="grp g-wd" data-s1="2"><div class="gh">💸 인출 계획<span>언제부터 얼마씩 꺼낼 것인가</span></div><div class="pf"><label>연금수령연차<small>자동</small></label><div><input type="hidden" id="b_acc_yi"><div id="b_yi_view" class="mute" style="font-size:12px;padding-top:4px">가입연도를 넣으면 계산합니다</div></div><label>실제 연금 수령 개시 나이</label><select id="b_wd_start"><option value="55">만 55세  (최소)</option><option value="56">만 56세</option><option value="57">만 57세</option><option value="58">만 58세</option><option value="59">만 59세</option><option value="60">만 60세</option><option value="61">만 61세</option><option value="62">만 62세</option><option value="63">만 63세</option><option value="64">만 64세</option><option value="65">만 65세  (국민연금과 함께)</option><option value="66">만 66세</option><option value="67">만 67세</option><option value="68">만 68세</option><option value="69">만 69세</option><option value="70">만 70세</option></select><label>연금 실제 수령연차<small>자동</small></label><div id="b_act_view" class="mute" style="font-size:12px;padding-top:4px">—</div><label>희망 월 인출액<small>퇴직 전 · 두 계좌 합산</small></label><input type="text" inputmode="numeric" class="money" id="b_withdraw_monthly" placeholder="0"><label>퇴직 예상 나이</label><div id="b_rp_age_view" style="font-size:13px;padding-top:4px">—</div><label>월 인출액 · 퇴직 후 국민연금 전<small id="b_wd_after_rng">자동</small></label><input type="text" inputmode="numeric" class="money" id="b_wd_after" placeholder="0"><label>월 인출액 · 국민연금 받은 뒤<small id="b_wd_np_rng">자동</small></label><input type="text" inputmode="numeric" class="money" id="b_wd_np" placeholder="0"><label>어디서 먼저 뺄까<small>계좌 «사이»는 고를 수 있습니다</small></label><select id="b_wd_order"><option value="pro">비례 — 두 계좌 평가액 비율대로</option><option value="sv">연금저축 먼저 — IRP 퇴직금은 아껴 둠</option><option value="irp">IRP 먼저</option></select><details class="fold" style="grid-column:1/-1"><summary>자세히 · 직접 고치기</summary><div class="pf" style="padding:4px 0 8px"><label>자동 계산<small>끄면 위 두 칸을 직접 입력</small></label><div><input type="checkbox" id="b_wd_auto" style="width:auto"><div id="b_wd_auto_view" class="mute" style="font-size:11.5px;margin-top:3px"></div></div><label>퇴직 후에는 다르게<small>「퇴직 후」 칸 사용</small></label><div><input type="checkbox" id="b_after_on" style="width:auto"></div><label>국민연금 나온 뒤 또 다르게<small>「국민연금 뒤」 칸 사용</small></label><div><input type="checkbox" id="b_np_on" style="width:auto"></div><label>실제 수령연차 직접<small>비우면 자동</small></label><input type="number" step="1" min="1" id="b_act_yi" placeholder="자동"><label>가입기간 판정</label><div id="b_join_view" class="mute" style="font-size:12.5px;padding-top:6px">가입연도를 넣으면 여기서 판정합니다</div><div id="b_yi_tbl" style="grid-column:1/-1;font-size:12px"></div></div></details></div></div><div class="grp g-inc" data-s1="3"><div class="gh">💰 그 밖의 소득 &mdash; 퇴직 «전»<span><b>연금이 아닌 소득</b>(배당·이자·사업·근로) &mdash; 목표를 채우는 ③ · <b>월 기준</b>으로 넣으십시오</span></div><div class="pf"><label>배당<small>월 · 일반계좌 · 연금계좌 배당은 여기 아님</small></label><input type="text" inputmode="numeric" class="money" id="b_dividend" placeholder="0"><label>이자<small>월</small></label><input type="text" inputmode="numeric" class="money" id="b_interest" placeholder="0"><label>사업소득<small>월</small></label><input type="text" inputmode="numeric" class="money" id="b_business" placeholder="0"><label>근로소득<small>월</small></label><input type="text" inputmode="numeric" class="money" id="b_earned" placeholder="0"></div></div><div class="grp g-inc" data-s1="3"><div class="gh">🧓 그 밖의 소득 &mdash; 퇴직 «후»<span><b>연금이 아닌 소득</b>(배당·이자·사업·근로) &mdash; <b>「퇴직 후에는 다르게」</b>를 켜야 적용됩니다 · 경계는 <b>퇴직 예정 나이</b></span></div><div class="pf"><label>배당<small>월 · 자산 소득이라 보통 그대로 나옵니다</small></label><input type="text" inputmode="numeric" class="money" id="b_div_after" placeholder="0"><label>이자<small>월</small></label><input type="text" inputmode="numeric" class="money" id="b_int_after" placeholder="0"><label>사업소득<small>월 · 그만두면 비우십시오</small></label><input type="text" inputmode="numeric" class="money" id="b_biz_after" placeholder="0"><label>근로소득<small>월 · 그만두면 비우십시오</small></label><input type="text" inputmode="numeric" class="money" id="b_earn_after" placeholder="0"><label>연 환산 <small>세금·건보료는 «연» 기준으로 판정합니다 &mdash; 퇴직 전/후를 나란히 보여 드립니다</small></label><div id="b_inc_year" class="mute" style="font-size:12.5px;padding-top:6px">—</div></div></div></div></div></div>
+<div class="pgrid pgrid1" data-s1="1 2 3"><div class="pcard"><div class="phead">본인</div><div class="pbody"><div class="grp g-base" data-s1="1"><div class="gh">👤 기본</div><div class="pf"><label>이름</label><input type="text" id="a_name"><label>출생연도</label><input type="number" step="1" id="a_birth_year" placeholder="0"><label>출생월</label><input type="number" step="1" id="a_birth_month" placeholder="0"></div></div><div class="grp g-goal" data-s1="1"><div class="gh">🎯 목표<span>얼마가 필요한가</span></div><div class="pf"><label>월 목표<small>매달 쓸 생활비 총액 · 권장 최저선 300만원</small></label><input type="text" inputmode="numeric" class="money" id="a_goal" placeholder="0"></div></div><div class="grp g-np" data-s1="1"><div class="gh">🏛️ 국민연금<span>목표를 채우는 ① · 나라에서 주는 돈</span></div><div class="pf"><label>월 수령액<small>공단 조회값 · 월 기준</small></label><input type="text" inputmode="numeric" class="money" id="a_np_monthly" placeholder="0"><label>예상 연금액 확인<small>새 창 · 입력값은 안 보냄</small></label><div style="font-size:12.5px;padding-top:4px"><a href="https://csa.nps.or.kr/ohkd/ntpsidnty/anpninq/UHKD7101M0.do" target="_blank" rel="noopener noreferrer">🔗 예상연금조회(내 국민연금 월 수령액)</a> <span class="mute">· 로그인 필요 · </span><a href="https://csa.nps.or.kr/ohkd/ntpsidnty/anpnctng/UHKD7701M0.do" target="_blank" rel="noopener noreferrer" style="font-size:11.5px">로그인 없이: 예상연금 모의계산</a></div><label>법정 수급 나이<small>출생연도로 자동</small></label><div id="a_np_age_view" class="mute" style="font-size:12px;padding-top:4px">출생연도를 넣으면 판정합니다</div><label>수급 개시 나이<small>자동 · 고칠 수 있음</small></label><div><input type="number" step="1" id="a_np_start_age" placeholder="0"><div id="a_np_start_note" class="mute" style="font-size:11.5px"></div></div><label>조기 수령<small>1년당 −6% <b>평생 감액</b> · 연기와 동시 불가</small></label><select id="a_np_early"><option value="0">안 함</option><option value="1">1년 당겨 받기 (−6%)</option><option value="2">2년 당겨 받기 (−12%)</option><option value="3">3년 당겨 받기 (−18%)</option><option value="4">4년 당겨 받기 (−24%)</option><option value="5">5년 당겨 받기 (−30%)</option></select><label>지금 받을 비율<small>나머지는 연기 → 연 7.2% 증액</small></label><select id="a_np_pct"><option value="100">100%</option><option value="90">90%</option><option value="80">80%</option><option value="70">70%</option><option value="60">60%</option><option value="50">50%</option></select><label>연기 기간<small>연기분은 이 기간 뒤 합산 지급</small></label><select id="a_np_defer"><option value="0">0년</option><option value="1">1년</option><option value="2">2년</option><option value="3">3년</option><option value="4">4년</option><option value="5">5년</option></select></div></div><div class="grp g-sv" data-s1="2"><div class="gh">🌱 연금저축<span>목표를 채우는 ② · 내가 모은 돈</span></div><div class="pf"><label>가입연도<small>계좌를 처음 만든 해 · 5년 요건과 연금수령연차의 기준</small></label><input type="number" step="1" id="a_sv_join" placeholder="0"><label>③ 과세 재원<small>세액공제분 + 그동안의 운용수익</small></label><input type="text" inputmode="numeric" class="money" id="a_sv_tx" placeholder="0"><label>① 비과세 재원<small>세액공제 안 받고 넣은 돈</small></label><input type="text" inputmode="numeric" class="money" id="a_sv_nd" placeholder="0"></div></div><div class="grp g-irp" data-s1="2"><div class="gh">🏢 IRP<span>목표를 채우는 ② · 퇴직금이 들어오는 계좌</span></div><div class="pf"><label>가입연도<small>계좌를 처음 만든 해 · 퇴직금이 들어온 계좌는 5년 요건 면제</small></label><input type="number" step="1" id="a_irp_join" placeholder="0"><label>② 퇴직 재원<small>퇴직금으로 받은 부분</small></label><input type="text" inputmode="numeric" class="money" id="a_irp_rt" placeholder="0"><label>③ 과세 재원<small>세액공제분 + 그동안의 운용수익</small></label><input type="text" inputmode="numeric" class="money" id="a_irp_tx" placeholder="0"><label>① 비과세 재원<small>세액공제 안 받고 넣은 돈</small></label><input type="text" inputmode="numeric" class="money" id="a_irp_nd" placeholder="0"></div></div><div class="grp g-goal" data-s1="2"><div class="gh">🧺 ISA</div><div class="pf"><label>가입연도<small>만기 = 가입 + 3년</small></label><input type="number" step="1" id="a_isa_join" placeholder="0"><label style="grid-column:1/-1">연도별 납입액<small>한도 연 2,000만 · 총 1억</small></label><div class="isayrs" style="grid-column:1/-1"><div><span id="a_isa_yl1" class="mute">1년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y1" placeholder="0"></div><div><span id="a_isa_yl2" class="mute">2년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y2" placeholder="0"></div><div><span id="a_isa_yl3" class="mute">3년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y3" placeholder="0"></div><div><span id="a_isa_yl4" class="mute">4년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y4" placeholder="0"></div><div><span id="a_isa_yl5" class="mute">5년차</span><input type="text" inputmode="numeric" class="money" id="a_isa_y5" placeholder="0"></div></div><input type="hidden" class="money" id="a_isa_in"><label>현재 평가액<small>원금 + 수익</small></label><input type="text" inputmode="numeric" class="money" id="a_isa_bal" placeholder="0"><label>만기 때 연금계좌로<small>옮기면 추가 세액공제</small></label><select id="a_isa_move"><option value="1">옮긴다 (연금저축으로)</option><option value="0">안 옮긴다</option></select><label>만기 뒤 다시 가입<small>계속 넣을 계획이면 «예»</small></label><select id="a_isa_again"><option value="0">아니오 — 이번 계좌로 끝</option><option value="1">예 — 만기마다 다시 가입해 계속</option></select><label>&rarr; 다시 가입하면 연 얼마<small>ISA 한도 연 2,000만원</small></label><input type="text" inputmode="numeric" class="money" id="a_isa_again_amt" placeholder="20,000,000"><div id="a_isa_view" class="mute" style="grid-column:1/-1;font-size:12.5px">가입연도와 평가액을 넣으면 계산합니다</div><input type="hidden" id="a_isa_moved"><input type="hidden" id="a_sv_from21"></div></div><div class="grp g-irp" data-s1="2"><div class="gh">🏦 퇴직연금<span>퇴직하면 IRP 로 옮겨집니다</span></div><div class="pf"><label>유형</label><div><select id="a_rp_kind"><option value="dc">DC형 (확정기여)</option><option value="db">DB형 (확정급여)</option></select><input type="checkbox" id="a_rp_db" hidden></div><label id="a_rp_prin_lb">퇴직 원금</label><input type="text" inputmode="numeric" class="money" id="a_rp_prin" placeholder="0"><label id="a_rp_gain_lb">운용수익</label><input type="text" inputmode="numeric" class="money" id="a_rp_gain" placeholder="0"><label id="a_rp_sum_lb">합계</label><div id="a_rp_sum_box"><input type="hidden" class="money" id="a_rp_bal"><div id="a_rp_sum" class="mute" style="font-size:12.5px;padding-top:6px">—</div></div><label>퇴직 예정 나이</label><select id="a_rp_age"><option value="">고르기</option><option value="45">만 45세</option><option value="46">만 46세</option><option value="47">만 47세</option><option value="48">만 48세</option><option value="49">만 49세</option><option value="50">만 50세</option><option value="51">만 51세</option><option value="52">만 52세</option><option value="53">만 53세</option><option value="54">만 54세</option><option value="55">만 55세</option><option value="56">만 56세</option><option value="57">만 57세</option><option value="58">만 58세</option><option value="59">만 59세</option><option value="60">만 60세</option><option value="61">만 61세</option><option value="62">만 62세</option><option value="63">만 63세</option><option value="64">만 64세</option><option value="65">만 65세</option><option value="66">만 66세</option><option value="67">만 67세</option><option value="68">만 68세</option><option value="69">만 69세</option><option value="70">만 70세</option><option value="71">만 71세</option><option value="72">만 72세</option><option value="73">만 73세</option><option value="74">만 74세</option><option value="75">만 75세</option></select><label>퇴직 시 예상액</label><div id="a_rp_view" style="font-size:12.5px;padding-top:6px">금액을 넣으면 계산합니다</div></div></div><div class="grp g-goal" data-s1="2"><div class="gh">💼 일반 계좌<span>연금 계산에는 안 들어갑니다 · 2-3 계좌별 포트폴리오에 씀</span></div><div class="pf"><label>현재 평가액<small>주식·ETF 평가액 + 예수금</small></label><input type="text" inputmode="numeric" class="money" id="a_gen_bal" placeholder="0"></div></div><div class="grp g-ret" data-s1="2"><div class="gh">📈 희망 운용수익률<span>연 %</span></div><div class="pf"><label>연금저축</label><input type="number" step="0.1" id="a_sv_ret" placeholder="0"><label>IRP</label><input type="number" step="0.1" id="a_irp_ret" placeholder="0"><label>퇴직연금<small>퇴직 시 예상액 계산</small></label><input type="number" step="0.1" id="a_rp_ret" placeholder="0"></div></div><div class="grp g-wd" data-s1="2"><div class="gh">💸 인출 계획<span>언제부터 얼마씩 꺼낼 것인가</span></div><div class="pf"><label>연금수령연차<small>자동</small></label><div><input type="hidden" id="a_acc_yi"><div id="a_yi_view" class="mute" style="font-size:12px;padding-top:4px">가입연도를 넣으면 계산합니다</div></div><label>실제 연금 수령 개시 나이</label><select id="a_wd_start"><option value="55">만 55세  (최소)</option><option value="56">만 56세</option><option value="57">만 57세</option><option value="58">만 58세</option><option value="59">만 59세</option><option value="60">만 60세</option><option value="61">만 61세</option><option value="62">만 62세</option><option value="63">만 63세</option><option value="64">만 64세</option><option value="65">만 65세  (국민연금과 함께)</option><option value="66">만 66세</option><option value="67">만 67세</option><option value="68">만 68세</option><option value="69">만 69세</option><option value="70">만 70세</option></select><label>연금 실제 수령연차<small>자동</small></label><div id="a_act_view" class="mute" style="font-size:12px;padding-top:4px">—</div><label>희망 월 인출액<small>퇴직 전 · 두 계좌 합산</small></label><input type="text" inputmode="numeric" class="money" id="a_withdraw_monthly" placeholder="0"><label>퇴직 예상 나이</label><div id="a_rp_age_view" style="font-size:13px;padding-top:4px">—</div><label>월 인출액 · 퇴직 후 국민연금 전<small id="a_wd_after_rng">자동</small></label><input type="text" inputmode="numeric" class="money" id="a_wd_after" placeholder="0"><label>월 인출액 · 국민연금 받은 뒤<small id="a_wd_np_rng">자동</small></label><input type="text" inputmode="numeric" class="money" id="a_wd_np" placeholder="0"><label>어디서 먼저 뺄까<small>계좌 «사이»는 고를 수 있습니다</small></label><select id="a_wd_order"><option value="pro">비례 — 두 계좌 평가액 비율대로</option><option value="sv">연금저축 먼저 — IRP 퇴직금은 아껴 둠</option><option value="irp">IRP 먼저</option></select><details class="fold" style="grid-column:1/-1"><summary>자세히 · 직접 고치기</summary><div class="pf" style="padding:4px 0 8px"><label>자동 계산<small>끄면 위 두 칸을 직접 입력</small></label><div><input type="checkbox" id="a_wd_auto" style="width:auto"><div id="a_wd_auto_view" class="mute" style="font-size:11.5px;margin-top:3px"></div></div><label>퇴직 후에는 다르게<small>「퇴직 후」 칸 사용</small></label><div><input type="checkbox" id="a_after_on" style="width:auto"></div><label>국민연금 나온 뒤 또 다르게<small>「국민연금 뒤」 칸 사용</small></label><div><input type="checkbox" id="a_np_on" style="width:auto"></div><label>실제 수령연차 직접<small>비우면 자동</small></label><input type="number" step="1" min="1" id="a_act_yi" placeholder="자동"><label>가입기간 판정</label><div id="a_join_view" class="mute" style="font-size:12.5px;padding-top:6px">가입연도를 넣으면 여기서 판정합니다</div><div id="a_yi_tbl" style="grid-column:1/-1;font-size:12px"></div></div></details></div></div><div class="grp g-inc" data-s1="3"><div class="gh">💰 그 밖의 소득 &mdash; 퇴직 «전»<span><b>연금이 아닌 소득</b>(배당·이자·사업·근로) &mdash; 목표를 채우는 ③ · <b>월 기준</b>으로 넣으십시오</span></div><div class="pf"><label>배당<small>월 · 일반계좌 · 연금계좌 배당은 여기 아님</small></label><input type="text" inputmode="numeric" class="money" id="a_dividend" placeholder="0"><label>이자<small>월</small></label><input type="text" inputmode="numeric" class="money" id="a_interest" placeholder="0"><label>사업소득<small>월</small></label><input type="text" inputmode="numeric" class="money" id="a_business" placeholder="0"><label>근로소득<small>월</small></label><input type="text" inputmode="numeric" class="money" id="a_earned" placeholder="0"></div></div><div class="grp g-inc" data-s1="3"><div class="gh">🧓 그 밖의 소득 &mdash; 퇴직 «후»<span><b>연금이 아닌 소득</b>(배당·이자·사업·근로) &mdash; <b>「퇴직 후에는 다르게」</b>를 켜야 적용됩니다 · 경계는 <b>퇴직 예정 나이</b></span></div><div class="pf"><label>배당<small>월 · 자산 소득이라 보통 그대로 나옵니다</small></label><input type="text" inputmode="numeric" class="money" id="a_div_after" placeholder="0"><label>이자<small>월</small></label><input type="text" inputmode="numeric" class="money" id="a_int_after" placeholder="0"><label>사업소득<small>월 · 그만두면 비우십시오</small></label><input type="text" inputmode="numeric" class="money" id="a_biz_after" placeholder="0"><label>근로소득<small>월 · 그만두면 비우십시오</small></label><input type="text" inputmode="numeric" class="money" id="a_earn_after" placeholder="0"><label>연 환산 <small>세금·건보료는 «연» 기준으로 판정합니다 &mdash; 퇴직 전/후를 나란히 보여 드립니다</small></label><div id="a_inc_year" class="mute" style="font-size:12.5px;padding-top:6px">—</div></div></div></div></div></div>
 
 <div data-s1="4">
 
@@ -450,8 +468,6 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 
 <div class="row2" style="padding-left:14px"><label>&rarr; 그중 <b>본인</b> 지분 % <small>공동명의 50:50이면 50</small></label>
   <input type="number" step="1" id="a_share_pct" placeholder="0"></div>
-<div class="row2" style="padding-left:14px"><label>&rarr; 그중 <b>배우자</b> 지분 %</label>
-  <input type="number" step="1" id="b_share_pct" placeholder="0"></div>
 <div id="share_note" class="mute" style="font-size:12px;padding-left:14px;margin-top:4px"></div>
 
 <div style="display:none">
@@ -473,15 +489,9 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 <div class="row2" style="padding-left:14px"><label>본인이 <b>직장가입자</b>입니까? <small>퇴직 뒤에도 직장에 다니면 체크</small></label>
   <div><label style="display:flex;gap:6px;align-items:center;font-size:13px">
     <input type="checkbox" id="a_wp" style="width:auto"> 예</label></div></div>
-<div class="row2" style="padding-left:14px"><label>배우자가 <b>직장가입자</b>입니까?</label>
-  <div><label style="display:flex;gap:6px;align-items:center;font-size:13px">
-    <input type="checkbox" id="b_wp" style="width:auto"> 예</label></div></div>
 <div class="row2" style="padding-left:14px"><label>본인 <b>사업자등록</b>이 있습니까? <small>있으면 사업소득 1원이라도 탈락 · 없으면 연 500만원까지 괜찮음</small></label>
   <div><label style="display:flex;gap:6px;align-items:center;font-size:13px">
     <input type="checkbox" id="a_biz" style="width:auto"> 있음</label></div></div>
-<div class="row2" style="padding-left:14px"><label>배우자 <b>사업자등록</b>이 있습니까?</label>
-  <div><label style="display:flex;gap:6px;align-items:center;font-size:13px">
-    <input type="checkbox" id="b_biz" style="width:auto"> 있음</label></div></div>
 
 <div class="grp g-hi" id="hi_choice_grp">
   <div class="gh">⚖️ 건보료 갈림길 — 어떤 선택이 나은가 <span>건보료를 «안 내다가 내게 되는» 갈림길에서 «지금 계획»과 국민연금 받는 방법 네 가지를 견줍니다</span></div>
@@ -504,16 +514,34 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 </div>
 
 
-<div data-s1="5">
+
+<div data-s1="5" style="display:none">
 <h2 id="sty_head">1-2 나의 성향 파악하기 <span class="tag">내게 맞는 전략 찾기 · ACE 가이드북 20쪽</span></h2>
 <div class="card" id="sty_box"></div>
 </div>
 
 <div data-s1="6">
-<h2 id="pay_head">1-3 분배율 정하기 <span class="tag">8% 공격형 · 6% 균형형 · 4% 성장형</span></h2>
+<h2 id="pay_head">1-2 성장·배당 분배율 정하기 <span class="tag">8% 공격형 · 6% 균형형 · 4% 성장형</span></h2>
 <div class="card" id="pay_box"></div>
 </div>
-<div class="p1next" id="p1next" data-s1="1 2 3 4 5 6"></div>
+
+<div data-s1="7">
+<h2 id="p1_h13">1-3 👫 배우자 정보 입력 <span class="tag">배우자가 없으면 비워 두십시오</span></h2>
+<div class="card">
+<div class="pgrid pgrid1"><div class="pcard"><div class="phead">배우자</div><div class="pbody"><div class="grp g-base" data-s1="7"><div class="gh">👤 기본</div><div class="pf"><label>이름</label><input type="text" id="b_name"><label>출생연도</label><input type="number" step="1" id="b_birth_year" placeholder="0"><label>출생월</label><input type="number" step="1" id="b_birth_month" placeholder="0"></div></div><div class="grp g-goal" data-s1="7"><div class="gh">🎯 목표<span>얼마가 필요한가</span></div><div class="pf"><label>월 목표<small>매달 쓸 생활비 총액 · 권장 최저선 300만원</small></label><input type="text" inputmode="numeric" class="money" id="b_goal" placeholder="0"></div></div><div class="grp g-np" data-s1="7"><div class="gh">🏛️ 국민연금<span>목표를 채우는 ① · 나라에서 주는 돈</span></div><div class="pf"><label>월 수령액<small>공단 조회값 · 월 기준</small></label><input type="text" inputmode="numeric" class="money" id="b_np_monthly" placeholder="0"><label>예상 연금액 확인<small>새 창 · 입력값은 안 보냄</small></label><div style="font-size:12.5px;padding-top:4px"><a href="https://csa.nps.or.kr/ohkd/ntpsidnty/anpninq/UHKD7101M0.do" target="_blank" rel="noopener noreferrer">🔗 예상연금조회(내 국민연금 월 수령액)</a> <span class="mute">· 로그인 필요 · </span><a href="https://csa.nps.or.kr/ohkd/ntpsidnty/anpnctng/UHKD7701M0.do" target="_blank" rel="noopener noreferrer" style="font-size:11.5px">로그인 없이: 예상연금 모의계산</a></div><label>법정 수급 나이<small>출생연도로 자동</small></label><div id="b_np_age_view" class="mute" style="font-size:12px;padding-top:4px">출생연도를 넣으면 판정합니다</div><label>수급 개시 나이<small>자동 · 고칠 수 있음</small></label><div><input type="number" step="1" id="b_np_start_age" placeholder="0"><div id="b_np_start_note" class="mute" style="font-size:11.5px"></div></div><label>조기 수령<small>1년당 −6% <b>평생 감액</b> · 연기와 동시 불가</small></label><select id="b_np_early"><option value="0">안 함</option><option value="1">1년 당겨 받기 (−6%)</option><option value="2">2년 당겨 받기 (−12%)</option><option value="3">3년 당겨 받기 (−18%)</option><option value="4">4년 당겨 받기 (−24%)</option><option value="5">5년 당겨 받기 (−30%)</option></select><label>지금 받을 비율<small>나머지는 연기 → 연 7.2% 증액</small></label><select id="b_np_pct"><option value="100">100%</option><option value="90">90%</option><option value="80">80%</option><option value="70">70%</option><option value="60">60%</option><option value="50">50%</option></select><label>연기 기간<small>연기분은 이 기간 뒤 합산 지급</small></label><select id="b_np_defer"><option value="0">0년</option><option value="1">1년</option><option value="2">2년</option><option value="3">3년</option><option value="4">4년</option><option value="5">5년</option></select></div></div><div class="grp g-sv" data-s1="7"><div class="gh">🌱 연금저축<span>목표를 채우는 ② · 내가 모은 돈</span></div><div class="pf"><label>가입연도<small>계좌를 처음 만든 해 · 5년 요건과 연금수령연차의 기준</small></label><input type="number" step="1" id="b_sv_join" placeholder="0"><label>③ 과세 재원<small>세액공제분 + 그동안의 운용수익</small></label><input type="text" inputmode="numeric" class="money" id="b_sv_tx" placeholder="0"><label>① 비과세 재원<small>세액공제 안 받고 넣은 돈</small></label><input type="text" inputmode="numeric" class="money" id="b_sv_nd" placeholder="0"></div></div><div class="grp g-irp" data-s1="7"><div class="gh">🏢 IRP<span>목표를 채우는 ② · 퇴직금이 들어오는 계좌</span></div><div class="pf"><label>가입연도<small>계좌를 처음 만든 해 · 퇴직금이 들어온 계좌는 5년 요건 면제</small></label><input type="number" step="1" id="b_irp_join" placeholder="0"><label>② 퇴직 재원<small>퇴직금으로 받은 부분</small></label><input type="text" inputmode="numeric" class="money" id="b_irp_rt" placeholder="0"><label>③ 과세 재원<small>세액공제분 + 그동안의 운용수익</small></label><input type="text" inputmode="numeric" class="money" id="b_irp_tx" placeholder="0"><label>① 비과세 재원<small>세액공제 안 받고 넣은 돈</small></label><input type="text" inputmode="numeric" class="money" id="b_irp_nd" placeholder="0"></div></div><div class="grp g-goal" data-s1="7"><div class="gh">🧺 ISA</div><div class="pf"><label>가입연도<small>만기 = 가입 + 3년</small></label><input type="number" step="1" id="b_isa_join" placeholder="0"><label style="grid-column:1/-1">연도별 납입액<small>한도 연 2,000만 · 총 1억</small></label><div class="isayrs" style="grid-column:1/-1"><div><span id="b_isa_yl1" class="mute">1년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y1" placeholder="0"></div><div><span id="b_isa_yl2" class="mute">2년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y2" placeholder="0"></div><div><span id="b_isa_yl3" class="mute">3년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y3" placeholder="0"></div><div><span id="b_isa_yl4" class="mute">4년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y4" placeholder="0"></div><div><span id="b_isa_yl5" class="mute">5년차</span><input type="text" inputmode="numeric" class="money" id="b_isa_y5" placeholder="0"></div></div><input type="hidden" class="money" id="b_isa_in"><label>현재 평가액<small>원금 + 수익</small></label><input type="text" inputmode="numeric" class="money" id="b_isa_bal" placeholder="0"><label>만기 때 연금계좌로<small>옮기면 추가 세액공제</small></label><select id="b_isa_move"><option value="1">옮긴다 (연금저축으로)</option><option value="0">안 옮긴다</option></select><label>만기 뒤 다시 가입<small>계속 넣을 계획이면 «예»</small></label><select id="b_isa_again"><option value="0">아니오 — 이번 계좌로 끝</option><option value="1">예 — 만기마다 다시 가입해 계속</option></select><label>&rarr; 다시 가입하면 연 얼마<small>ISA 한도 연 2,000만원</small></label><input type="text" inputmode="numeric" class="money" id="b_isa_again_amt" placeholder="20,000,000"><div id="b_isa_view" class="mute" style="grid-column:1/-1;font-size:12.5px">가입연도와 평가액을 넣으면 계산합니다</div><input type="hidden" id="b_isa_moved"><input type="hidden" id="b_sv_from21"></div></div><div class="grp g-irp" data-s1="7"><div class="gh">🏦 퇴직연금<span>퇴직하면 IRP 로 옮겨집니다</span></div><div class="pf"><label>유형</label><div><select id="b_rp_kind"><option value="dc">DC형 (확정기여)</option><option value="db">DB형 (확정급여)</option></select><input type="checkbox" id="b_rp_db" hidden></div><label id="b_rp_prin_lb">퇴직 원금</label><input type="text" inputmode="numeric" class="money" id="b_rp_prin" placeholder="0"><label id="b_rp_gain_lb">운용수익</label><input type="text" inputmode="numeric" class="money" id="b_rp_gain" placeholder="0"><label id="b_rp_sum_lb">합계</label><div id="b_rp_sum_box"><input type="hidden" class="money" id="b_rp_bal"><div id="b_rp_sum" class="mute" style="font-size:12.5px;padding-top:6px">—</div></div><label>퇴직 예정 나이</label><select id="b_rp_age"><option value="">고르기</option><option value="45">만 45세</option><option value="46">만 46세</option><option value="47">만 47세</option><option value="48">만 48세</option><option value="49">만 49세</option><option value="50">만 50세</option><option value="51">만 51세</option><option value="52">만 52세</option><option value="53">만 53세</option><option value="54">만 54세</option><option value="55">만 55세</option><option value="56">만 56세</option><option value="57">만 57세</option><option value="58">만 58세</option><option value="59">만 59세</option><option value="60">만 60세</option><option value="61">만 61세</option><option value="62">만 62세</option><option value="63">만 63세</option><option value="64">만 64세</option><option value="65">만 65세</option><option value="66">만 66세</option><option value="67">만 67세</option><option value="68">만 68세</option><option value="69">만 69세</option><option value="70">만 70세</option><option value="71">만 71세</option><option value="72">만 72세</option><option value="73">만 73세</option><option value="74">만 74세</option><option value="75">만 75세</option></select><label>퇴직 시 예상액</label><div id="b_rp_view" style="font-size:12.5px;padding-top:6px">금액을 넣으면 계산합니다</div></div></div><div class="grp g-goal" data-s1="7"><div class="gh">💼 일반 계좌<span>연금 계산에는 안 들어갑니다 · 2-3 계좌별 포트폴리오에 씀</span></div><div class="pf"><label>현재 평가액<small>주식·ETF 평가액 + 예수금</small></label><input type="text" inputmode="numeric" class="money" id="b_gen_bal" placeholder="0"></div></div><div class="grp g-ret" data-s1="7"><div class="gh">📈 희망 운용수익률<span>연 %</span></div><div class="pf"><label>연금저축</label><input type="number" step="0.1" id="b_sv_ret" placeholder="0"><label>IRP</label><input type="number" step="0.1" id="b_irp_ret" placeholder="0"><label>퇴직연금<small>퇴직 시 예상액 계산</small></label><input type="number" step="0.1" id="b_rp_ret" placeholder="0"></div></div><div class="grp g-wd" data-s1="7"><div class="gh">💸 인출 계획<span>언제부터 얼마씩 꺼낼 것인가</span></div><div class="pf"><label>연금수령연차<small>자동</small></label><div><input type="hidden" id="b_acc_yi"><div id="b_yi_view" class="mute" style="font-size:12px;padding-top:4px">가입연도를 넣으면 계산합니다</div></div><label>실제 연금 수령 개시 나이</label><select id="b_wd_start"><option value="55">만 55세  (최소)</option><option value="56">만 56세</option><option value="57">만 57세</option><option value="58">만 58세</option><option value="59">만 59세</option><option value="60">만 60세</option><option value="61">만 61세</option><option value="62">만 62세</option><option value="63">만 63세</option><option value="64">만 64세</option><option value="65">만 65세  (국민연금과 함께)</option><option value="66">만 66세</option><option value="67">만 67세</option><option value="68">만 68세</option><option value="69">만 69세</option><option value="70">만 70세</option></select><label>연금 실제 수령연차<small>자동</small></label><div id="b_act_view" class="mute" style="font-size:12px;padding-top:4px">—</div><label>희망 월 인출액<small>퇴직 전 · 두 계좌 합산</small></label><input type="text" inputmode="numeric" class="money" id="b_withdraw_monthly" placeholder="0"><label>퇴직 예상 나이</label><div id="b_rp_age_view" style="font-size:13px;padding-top:4px">—</div><label>월 인출액 · 퇴직 후 국민연금 전<small id="b_wd_after_rng">자동</small></label><input type="text" inputmode="numeric" class="money" id="b_wd_after" placeholder="0"><label>월 인출액 · 국민연금 받은 뒤<small id="b_wd_np_rng">자동</small></label><input type="text" inputmode="numeric" class="money" id="b_wd_np" placeholder="0"><label>어디서 먼저 뺄까<small>계좌 «사이»는 고를 수 있습니다</small></label><select id="b_wd_order"><option value="pro">비례 — 두 계좌 평가액 비율대로</option><option value="sv">연금저축 먼저 — IRP 퇴직금은 아껴 둠</option><option value="irp">IRP 먼저</option></select><details class="fold" style="grid-column:1/-1"><summary>자세히 · 직접 고치기</summary><div class="pf" style="padding:4px 0 8px"><label>자동 계산<small>끄면 위 두 칸을 직접 입력</small></label><div><input type="checkbox" id="b_wd_auto" style="width:auto"><div id="b_wd_auto_view" class="mute" style="font-size:11.5px;margin-top:3px"></div></div><label>퇴직 후에는 다르게<small>「퇴직 후」 칸 사용</small></label><div><input type="checkbox" id="b_after_on" style="width:auto"></div><label>국민연금 나온 뒤 또 다르게<small>「국민연금 뒤」 칸 사용</small></label><div><input type="checkbox" id="b_np_on" style="width:auto"></div><label>실제 수령연차 직접<small>비우면 자동</small></label><input type="number" step="1" min="1" id="b_act_yi" placeholder="자동"><label>가입기간 판정</label><div id="b_join_view" class="mute" style="font-size:12.5px;padding-top:6px">가입연도를 넣으면 여기서 판정합니다</div><div id="b_yi_tbl" style="grid-column:1/-1;font-size:12px"></div></div></details></div></div><div class="grp g-inc" data-s1="7"><div class="gh">💰 그 밖의 소득 &mdash; 퇴직 «전»<span><b>연금이 아닌 소득</b>(배당·이자·사업·근로) &mdash; 목표를 채우는 ③ · <b>월 기준</b>으로 넣으십시오</span></div><div class="pf"><label>배당<small>월 · 일반계좌 · 연금계좌 배당은 여기 아님</small></label><input type="text" inputmode="numeric" class="money" id="b_dividend" placeholder="0"><label>이자<small>월</small></label><input type="text" inputmode="numeric" class="money" id="b_interest" placeholder="0"><label>사업소득<small>월</small></label><input type="text" inputmode="numeric" class="money" id="b_business" placeholder="0"><label>근로소득<small>월</small></label><input type="text" inputmode="numeric" class="money" id="b_earned" placeholder="0"></div></div><div class="grp g-inc" data-s1="7"><div class="gh">🧓 그 밖의 소득 &mdash; 퇴직 «후»<span><b>연금이 아닌 소득</b>(배당·이자·사업·근로) &mdash; <b>「퇴직 후에는 다르게」</b>를 켜야 적용됩니다 · 경계는 <b>퇴직 예정 나이</b></span></div><div class="pf"><label>배당<small>월 · 자산 소득이라 보통 그대로 나옵니다</small></label><input type="text" inputmode="numeric" class="money" id="b_div_after" placeholder="0"><label>이자<small>월</small></label><input type="text" inputmode="numeric" class="money" id="b_int_after" placeholder="0"><label>사업소득<small>월 · 그만두면 비우십시오</small></label><input type="text" inputmode="numeric" class="money" id="b_biz_after" placeholder="0"><label>근로소득<small>월 · 그만두면 비우십시오</small></label><input type="text" inputmode="numeric" class="money" id="b_earn_after" placeholder="0"><label>연 환산 <small>세금·건보료는 «연» 기준으로 판정합니다 &mdash; 퇴직 전/후를 나란히 보여 드립니다</small></label><div id="b_inc_year" class="mute" style="font-size:12.5px;padding-top:6px">—</div></div></div></div></div></div>
+<div class="subhd">🏠 부동산 · 건보료 &mdash; 배우자</div>
+<div class="row2"><label>부동산 공시가격 중 <b>배우자</b> 지분 % <small>공시가격은 1-1-4 에 가구 합계로</small></label>
+  <input type="number" step="1" id="b_share_pct" placeholder="0"></div>
+<div class="row2"><label>배우자가 <b>직장가입자</b>입니까?</label>
+  <div><label style="display:flex;gap:6px;align-items:center;font-size:13px">
+    <input type="checkbox" id="b_wp" style="width:auto"> 예</label></div></div>
+<div class="row2"><label>배우자 <b>사업자등록</b>이 있습니까? <small>있으면 사업소득 1원이라도 탈락 · 없으면 연 500만원까지 괜찮음</small></label>
+  <div><label style="display:flex;gap:6px;align-items:center;font-size:13px">
+    <input type="checkbox" id="b_biz" style="width:auto"> 있음</label></div></div>
+<div class="mute" style="font-size:12px;margin-top:12px">값을 바꾸면 <b>자동으로 계산·저장</b>됩니다.</div>
+</div>
+</div>
+<div class="p1next" id="p1next" data-s1="1 2 3 4 6 7"></div>
 
 
 <div id="out_goal" style="display:none"></div>
@@ -524,6 +552,25 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 <div class="phd h-p2"><b>2부 · 모으기와 불리기</b>
 <span>은퇴 자산을 «만드는» 단계 — 매달 얼마씩 넣고, 무엇을 어떤 비중으로 사서 굴릴지 정합니다</span></div>
 
+
+<div class="p1hub p2hub" id="p2hub">
+  <button type="button" class="p1card" data-p2="1"><div class="pn">2-1</div><div class="pt">💰 돈을 모아 봅시다</div>
+    <div class="pd">매달 얼마씩 넣으면 목표에 닿나 · 2-1-1 필요한 적립금액</div></button>
+  <button type="button" class="p1card" data-p2="2"><div class="pn">2-2</div><div class="pt">🔎 ETF 고르기</div>
+    <div class="pd">국내 상장 ETF 비교 · 담을 계좌 고르기</div></button>
+  <button type="button" class="p1card" data-p2="3"><div class="pn">2-3</div><div class="pt">🧺 포트폴리오 &amp; 실전 매매</div>
+    <div class="pd">전략 고르기 · 나만의 포트폴리오 · 계좌별 비중</div></button>
+  <button type="button" class="p1card" data-p2="4"><div class="pn">2-4</div><div class="pt">📝 실제 계획</div>
+    <div class="pd">계좌마다 얼마씩 넣을지 · 수익률</div></button>
+  <button type="button" class="p1card" data-p2="5"><div class="pn">2-5</div><div class="pt">📊 결과 확인</div>
+    <div class="pd">지금 자산 · 계좌별로 얼마나 모이나 · 요약</div></button>
+</div>
+<div class="subnav" id="p2nav">
+  <button type="button" class="subback" data-p2="hub">&larr; 2부 카드로</button>
+  <button type="button" data-p2="1">2-1 돈 모으기</button><button type="button" data-p2="2">2-2 ETF 고르기</button>
+  <button type="button" data-p2="3">2-3 포트폴리오</button><button type="button" data-p2="4">2-4 실제 계획</button>
+  <button type="button" data-p2="5">2-5 결과</button><button type="button" data-p2="all">모두</button>
+</div>
 
 
 
@@ -760,9 +807,9 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 
 <div class="row2" style="display:none"><label>현재 원금 기준</label>
   <select id="ac_pbase">
-    <option value="ab" selected>1-1 입력 합계 — 본인 + 배우자</option>
+    <option value="ab" selected>1-1·1-3 입력 합계 — 본인 + 배우자</option>
     <option value="a">1-1 입력 — 본인만</option>
-    <option value="b">1-1 입력 — 배우자만</option>
+    <option value="b">1-3 입력 — 배우자만</option>
     <option value="manual">직접 입력</option>
   </select></div>
 <div class="row2"><label>지금 모아 둔 연금 자산 <small>연금저축 ＋ IRP · 1-1 에서</small></label>
@@ -807,6 +854,7 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 <div class="q1h" style="font-size:16px;font-weight:700;margin:18px 0 4px">② 요약 <small class="mute" style="font-size:11.5px;font-weight:400">1부 입력 그대로 · 세금·건보료 뺀 뒤</small></div>
 <div id="summary"></div>
 
+<div class="p1next" id="p2next"></div>
 </section>
 
 
@@ -814,7 +862,21 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 <div class="phd h-p4"><b>3부 · 연금 찾기</b>
 <span>만 55세부터 «꺼내는» 단계 — 언제 열지, 세금·건보료가 얼마나 붙는지, 계좌가 언제 마르는지</span></div>
 
-<div class="p4tabs" id="p4tabs">
+<div class="p1hub p4hub" id="p4hub">
+  <button type="button" class="p1card" data-p4="1"><div class="pn">3-1</div><div class="pt">🎯 55세 연금개시 가이드</div>
+    <div class="pd">개시 요건 · 몇 살에 개시할까 · 해마다 이렇게 굴러갑니다</div></button>
+  <button type="button" class="p1card" data-p4="2"><div class="pn">3-2</div><div class="pt">🧾 퇴직소득세</div>
+    <div class="pd">퇴직금 얼마 받나 · 세금 · 연금으로 받으면 얼마 덜 내나</div></button>
+  <button type="button" class="p1card" data-p4="3"><div class="pn">3-3</div><div class="pt">🩺 건보료 · 피부양자 판정</div>
+    <div class="pd">퇴직 후 건보료가 얼마나 나오나 · 피부양자로 올라갈 수 있나</div></button>
+  <button type="button" class="p1card" data-p4="4,5"><div class="pn">3-4~3-5</div><div class="pt">🏥 건보료</div>
+    <div class="pd">해마다 피부양자 등재 가능 여부 · 지역가입자 보험료 내역</div></button>
+  <button type="button" class="p1card" data-p4="6,7,8,9"><div class="pn">3-6~3-9</div><div class="pt">📈 현금흐름 · 세금 · 소진 · 잔액</div>
+    <div class="pd">연도별 현금흐름 · 세금이 어디서 · 계좌가 언제 마르나 · 잔액 추이</div></button>
+</div>
+
+<div class="p4tabs subnav" id="p4tabs">
+<button type="button" class="subback" data-p4="hub">&larr; 3부 카드로</button>
 
 <button data-p4="1">3-1 개시 가이드</button><button data-p4="2">3-2 퇴직소득세</button>
 <button data-p4="3">3-3 건보료</button>
@@ -824,7 +886,7 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 <div class="scopebar">
   <div class="scopehd">👥 누구 기준으로 볼까
     <span>아래 <b>3-4~3-5 건보료 · 3-6 현금흐름 · 3-7 세금 · 3-8 소진 · 3-9 잔액</b>이
-    여기서 고른 기준으로 다시 계산됩니다 &mdash; <b>1-1 입력은 그대로</b>입니다</span></div>
+    여기서 고른 기준으로 다시 계산됩니다 &mdash; <b>1부 입력은 그대로</b>입니다</span></div>
   <div class="scopebtns">
     
     <button class="scopebtn" data-v="a">🙋 본인만</button>
@@ -994,6 +1056,7 @@ padding:11px 13px;text-decoration:none;color:var(--txt)}
 
 
 <div id="out"></div>
+<div class="p1next" id="p4next"></div>
 </section>
 
 <section class="part" id="part9" data-part="9">
@@ -2902,6 +2965,7 @@ function recalc(scrollTo){
   }
   if (scrollTo === true){
     var el = document.getElementById('summary');
+    if (el && typeof revealEl === 'function') revealEl(el);
     if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
   }
   try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
@@ -3762,7 +3826,8 @@ const PART_KEY = KEY + '_part';
 function allParts(){ return Array.prototype.slice.call(document.querySelectorAll('.part')); }
 const P1_KEY = KEY + '_p1sub';
 const P1_NAMES = {'1':'1-1-1 기본·국민연금','2':'1-1-2 연금저축·IRP','3':'1-1-3 소득','4':'1-1-4 부동산·건보료',
-                  '5':'1-2 나의 성향 파악하기','6':'1-3 분배율 정하기'};
+                  '6':'1-2 성장·배당 분배율 정하기','7':'1-3 배우자 정보 입력'};
+const P1_ORDER = ['1','2','3','4','6','7'];
 function p1Show(sub, scroll){
   var p1 = document.getElementById('part1'); if (!p1) return;
   sub = String(sub || 'hub');
@@ -3774,12 +3839,13 @@ function p1Show(sub, scroll){
   p1.querySelectorAll('.p1chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-p1') === sub); });
   var nx = document.getElementById('p1next');
   if (nx){
-    var n = +sub, h = '';
-    if (n >= 1 && n <= 6){
-      h += (n > 1) ? '<button type="button" data-p1="' + (n-1) + '">&larr; ' + P1_NAMES[n-1] + '</button>'
-                   : '<button type="button" data-p1="hub">&larr; 1부 카드로</button>';
-      h += (n < 6) ? '<button type="button" class="pri" data-p1="' + (n+1) + '">다음: ' + P1_NAMES[n+1] + ' &rarr;</button>'
-                   : '<button type="button" class="pri" data-p1="hub">1부 카드로 &rarr;</button>';
+    var i = P1_ORDER.indexOf(sub), h = '';
+    if (i >= 0){
+      var pv = P1_ORDER[i-1], nv = P1_ORDER[i+1];
+      h += pv ? '<button type="button" data-p1="' + pv + '">&larr; ' + P1_NAMES[pv] + '</button>'
+              : '<button type="button" data-p1="hub">&larr; 1부 카드로</button>';
+      h += nv ? '<button type="button" class="pri" data-p1="' + nv + '">다음: ' + P1_NAMES[nv] + ' &rarr;</button>'
+              : '<button type="button" class="pri" data-p1="hub">1부 카드로 &rarr;</button>';
     }
     nx.innerHTML = h;
   }
@@ -3814,6 +3880,14 @@ function showPart(which, scroll){
     var s1 = 'hub'; try { s1 = localStorage.getItem(P1_KEY) || 'hub'; } catch(e){}
     p1Show(s1, false);
   }
+  if (typeof SUBNAV !== 'undefined') Object.keys(SUBNAV).forEach(function(p){
+    var c = SUBNAV[p];
+    if (all) subShow(p, 'all', false, true);
+    else if (window[c.win] === 'all'){
+      var sv = 'hub'; try { sv = localStorage.getItem(c.key) || 'hub'; } catch(e){}
+      subShow(p, sv, false, true);
+    }
+  });
   try { localStorage.setItem(PART_KEY, home ? 'home' : String(which)); } catch(e){}
   // 어느 쪽이든 «맨 위»로 올린다.
   //   장을 넘겼는데 화면이 중간에 걸쳐 있으면 「다음 장」으로 읽히지 않고,
@@ -3821,48 +3895,109 @@ function showPart(which, scroll){
   if (scroll) window.scrollTo(0, 0);
 }
 const P4_KEY = KEY + '_p4tab';
-function p4Apply(){
-  var sec = document.getElementById('part4'); if (!sec) return;
-  var sel = window.__p4tab || '1', items = [];
+var SUBNAV = {
+  '2': {sec:'part2', attr:'data-p2', win:'__p2tab', key:KEY + '_p2sub', pre:'2', hub:'p2hub', nav:'p2nav', next:'p2next',
+        label:'2부', order:['1','2','3','4','5'],
+        names:{'1':'2-1 돈을 모아 봅시다','2':'2-2 ETF 고르기','3':'2-3 포트폴리오 & 실전 매매','4':'2-4 실제 계획','5':'2-5 결과 확인'}},
+  '4': {sec:'part4', attr:'data-p4', win:'__p4tab', key:P4_KEY, pre:'3', hub:'p4hub', nav:'p4tabs', next:'p4next',
+        label:'3부', order:['1','2','3','4,5','6,7,8,9'],
+        names:{'1':'3-1 55세 연금개시 가이드','2':'3-2 퇴직소득세','3':'3-3 건보료 · 피부양자 판정',
+               '4,5':'3-4~3-5 건보료','6,7,8,9':'3-6~3-9 현금흐름 · 세금 · 소진 · 잔액'}}
+};
+function subItems(sec){
+  var items = [];
   [].forEach.call(sec.children, function(el){
     if (el.id === 'out') [].forEach.call(el.children, function(c){ items.push(c); });
     else items.push(el);
   });
-  var cur = null;
-  sec.querySelectorAll('.p4off').forEach(function(x){
-    if (items.indexOf(x) < 0) x.classList.remove('p4off');
-  });
+  return items;
+}
+function subApply(p){
+  var c = SUBNAV[p], sec = c && document.getElementById(c.sec); if (!sec) return;
+  var sel = String(window[c.win] || 'hub'), hub = (sel === 'hub'), items = subItems(sec);
+  sec.setAttribute('data-sub', sel);
+  sec.querySelectorAll('.p4off').forEach(function(x){ if (items.indexOf(x) < 0) x.classList.remove('p4off'); });
+  var cur = null, re = new RegExp('^\\s*' + c.pre + '-(\\d)');
   items.forEach(function(el){
-    if (el.classList.contains('phd') || el.id === 'p4tabs' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
-    if (el.tagName === 'H2'){ var m = /^\s*3-(\d)/.exec(el.textContent || ''); if (m) cur = m[1]; }
+    if (el.classList.contains('phd') || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+    if (el.id === c.hub){ el.classList.toggle('p4off', !hub); return; }
+    if (el.id === c.nav){ el.classList.toggle('p4off', hub); return; }
+    if (el.id === c.next){ el.classList.toggle('p4off', hub || sel === 'all'); return; }
+    if (el.tagName === 'H2'){ var m = re.exec(el.textContent || ''); if (m) cur = m[1]; }
     if (el.classList.contains('scopebar')){           
-      el.classList.toggle('p4off', sel !== 'all' && (sel === '1' || sel === '2' || sel === '3')); return;
+      el.classList.toggle('p4off', hub || (sel !== 'all' && (sel === '1' || sel === '2' || sel === '3'))); return;
     }
-    el.classList.toggle('p4off', sel !== 'all' && cur !== null && String(sel).split(',').indexOf(cur) < 0);
+    el.classList.toggle('p4off', hub || (sel !== 'all' && cur !== null && String(sel).split(',').indexOf(cur) < 0));
   });
-  document.querySelectorAll('#p4tabs button').forEach(function(b){
-    b.classList.toggle('on', b.getAttribute('data-p4') === sel);
+  var nav = document.getElementById(c.nav);
+  if (nav) nav.querySelectorAll('[' + c.attr + ']').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute(c.attr) === sel);
   });
+  var nx = document.getElementById(c.next);
+  if (nx){
+    var i = c.order.indexOf(sel), h = '';
+    var bt = function(v, t, pri){ return '<button type="button"' + (pri ? ' class="pri"' : '') + ' ' + c.attr + '="' + v + '">' + t + '</button>'; };
+    if (i >= 0){
+      var pv = c.order[i-1], nv = c.order[i+1];
+      h += pv ? bt(pv, '&larr; ' + c.names[pv]) : bt('hub', '&larr; ' + c.label + ' 카드로');
+      h += nv ? bt(nv, '다음: ' + c.names[nv] + ' &rarr;', true) : bt('hub', c.label + ' 카드로 &rarr;', true);
+    }
+    if (nx.innerHTML !== h) nx.innerHTML = h;
+  }
+}
+function subShow(p, sel, scroll, nosave){
+  var c = SUBNAV[p]; if (!c) return;
+  sel = String(sel || 'hub');
+  if (sel !== 'hub' && sel !== 'all' && c.order.indexOf(sel) < 0){
+    var hit = 'hub';
+    c.order.forEach(function(v){ if (v.split(',').indexOf(sel) >= 0) hit = v; });
+    sel = hit;
+  }
+  window[c.win] = sel;
+  if (!nosave){ try { localStorage.setItem(c.key, sel); } catch(e){} }
+  subApply(p);
+  if (scroll) window.scrollTo(0, 0);
+}
+function p4Apply(){ subApply('4'); }
+function p2Apply(){ subApply('2'); }
+function revealEl(el){
+  try {
+    if (!el || !el.closest) return;
+    var sec = el.closest('.part'); if (!sec) return;
+    if (sec.id === 'part1'){
+      var w = el.closest('[data-s1]'), cur1 = sec.getAttribute('data-sub');
+      if (!w || cur1 === 'all') return;
+      var tk = w.getAttribute('data-s1').split(' ');
+      if (tk.indexOf(cur1) < 0){ var t = tk.filter(function(x){ return x !== '0'; })[0]; if (t) p1Show(t, false); }
+      return;
+    }
+    for (var p in SUBNAV){
+      var c = SUBNAV[p]; if (c.sec !== sec.id) continue;
+      var sel = String(window[c.win] || 'hub'); if (sel === 'all') return;
+      var cur = null, re = new RegExp('^\\s*' + c.pre + '-(\\d)'), num = null;
+      subItems(sec).forEach(function(it){
+        if (it.tagName === 'H2'){ var m = re.exec(it.textContent || ''); if (m) cur = m[1]; }
+        if (num === null && (it === el || it.contains(el))) num = cur;
+      });
+      if (num !== null && sel.split(',').indexOf(num) < 0) subShow(p, num, false);
+    }
+  } catch(e){ console.error('revealEl', e); }
 }
 function bootP4Tabs(){
-  try { window.__p4tab = localStorage.getItem(P4_KEY) || '1'; } catch(e){ window.__p4tab = '1'; }
-  (function(){
-    var vals = [].map.call(document.querySelectorAll('#p4tabs button'),
-                           function(b){ return b.getAttribute('data-p4'); });
-    if (vals.indexOf(window.__p4tab) >= 0) return;
-    for (var i = 0; i < vals.length; i++)
-      if (String(vals[i]).split(',').indexOf(String(window.__p4tab)) >= 0){ window.__p4tab = vals[i]; return; }
-    window.__p4tab = '1';
-  })();
-  document.querySelectorAll('#p4tabs button').forEach(function(b){
-    b.addEventListener('click', function(){
-      window.__p4tab = this.getAttribute('data-p4');
-      try { localStorage.setItem(P4_KEY, window.__p4tab); } catch(e){}
-      p4Apply();
-      var t = document.getElementById('p4tabs'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView();
+  var allMode = false;
+  try { allMode = (localStorage.getItem(PART_KEY) === 'all'); } catch(e){}
+  Object.keys(SUBNAV).forEach(function(p){
+    var c = SUBNAV[p], sec = document.getElementById(c.sec); if (!sec) return;
+    sec.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('[' + c.attr + ']') : null;
+      if (!b || !sec.contains(b)) return;
+      subShow(p, b.getAttribute(c.attr), true);
     });
+    var saved = 'hub';
+    try { saved = localStorage.getItem(c.key) || 'hub'; } catch(e){}
+    if (allMode) subShow(p, 'all', false, true);
+    else subShow(p, saved, false, true);      /* 옛 번호('5')는 subShow 가 그것을 맡는 카드로 옮긴다 */
   });
-  p4Apply();
 }
 
 var FOLD_OPEN = {};
@@ -3913,6 +4048,7 @@ function bootHub(){
       const go = this.getAttribute('data-go');
       showPart(go, true);
       if (go === '1') p1Show('hub', false);      
+      else if (go === '2' || go === '4') subShow(go, 'hub', false);   
     });
   }
   const home = document.getElementById('hub_home');
@@ -4204,7 +4340,7 @@ var META = {
   kang_6040:    {d:"주식 60 / 채권 40의 고전 조합.", n:"⛔ SPY·IEF는 미국 상장이라 연금저축·IRP에서 매수할 수 없습니다. 일반 계좌 전용입니다."},
   kang_perm:    {d:"주식·장기채·금·현금 4등분.", n:"⛔ SPY·TLT·GLD는 미국 상장이라 연금저축·IRP에서 매수할 수 없습니다."},
   kang_all:     {d:"레이 달리오 올웨더의 원형.", n:"⛔ SPY·TLT·IEF·GLD·PDBC는 미국 상장이라 연금저축·IRP에서 매수할 수 없습니다."},
-  pay_8: {d:"분배율 8% 공격형 — 메인 70(나스닥100 커버드콜 45 · S&P500 12.5 · 나스닥100 12.5) + 곁들임 30(머니마켓 15 · 종합채권 15). 인출기에 월 생활비 전부를 분배금으로 받을 때.", n:"⚠️ 분배율이 기대수익보다 높습니다 — 받아 쓰면 원금이 조금씩 줄어듭니다(커버드콜 몫). 1-3 분배율 정하기의 «30% 하락» 점검을 꼭 보십시오."},
+  pay_8: {d:"분배율 8% 공격형 — 메인 70(나스닥100 커버드콜 45 · S&P500 12.5 · 나스닥100 12.5) + 곁들임 30(머니마켓 15 · 종합채권 15). 인출기에 월 생활비 전부를 분배금으로 받을 때.", n:"⚠️ 분배율이 기대수익보다 높습니다 — 받아 쓰면 원금이 조금씩 줄어듭니다(커버드콜 몫). 1-2 성장·배당 분배율 정하기의 «30% 하락» 점검을 꼭 보십시오."},
   pay_6: {d:"분배율 6% 균형형 — 메인 75(나스닥100 커버드콜 30 · S&P500 22.5 · 나스닥100 22.5) + 곁들임 25(머니마켓 12.5 · 종합채권 12.5). 다른 소득이 있어 생활비 일부만 분배금으로 받거나, 적립기에 현금흐름도 챙길 때.", n:"IRP·DC 는 위험자산 70% 한도 때문에 처음 비중을 메인 70 · 곁들임 30 으로 담습니다(계좌 표에서 고칠 수 있음)."},
   pay_4: {d:"분배율 4% 성장형 — 메인 75(나스닥100 커버드콜 15 · S&P500 30 · 나스닥100 30) + 곁들임 25(머니마켓 12.5 · 종합채권 12.5). 적립기에 분배금을 전액 재투자할 때.", n:"IRP·DC 는 위험자산 70% 한도 때문에 처음 비중을 메인 70 · 곁들임 30 으로 담습니다(계좌 표에서 고칠 수 있음)."},
   ace_allweather: {d:"경기 흐름을 예측하기보다 역할이 다른 자산(대표지수·장기채·중단기채·금)에 나눠 담아 여러 경기 국면에 대비하는 분산투자 전략. 안정적인 운용을 지향하고 연금 수령 시점이 가까워진 투자자에게 적합합니다(ACE 가이드북 14쪽).", n:"개인연금·퇴직연금이 같은 비중입니다. 대표지수 30%·장기채 40%·중단기채 15%·금 15% — 묶음 안 ETF는 똑같이 나눴습니다."},
@@ -4606,7 +4742,7 @@ function inboxNotice(n){
   if(g) g.addEventListener('click', function(){
     var sel=document.getElementById('pfSelect');
     if(sel){ sel.value='custom'; pfRender();
-      var t=document.getElementById('pfInbox'); if(t&&t.scrollIntoView) t.scrollIntoView({block:'start'}); }
+      var t=document.getElementById('pfInbox'); if(typeof revealEl==='function') revealEl(t); if(t&&t.scrollIntoView) t.scrollIntoView({block:'start'}); }
   });
 }
 
@@ -4652,7 +4788,7 @@ function etfHere(){
       }
     }
     ob.style.display='none'; if(cb) cb.style.display='';
-    if(f.scrollIntoView) f.scrollIntoView({block:'start'});
+    if(typeof revealEl==='function') revealEl(f); if(f.scrollIntoView) f.scrollIntoView({block:'start'});
   });
   if(cb) cb.addEventListener('click', function(){
     var bx=$('etf_box'); if(bx) bx.style.display='none';
@@ -5491,7 +5627,7 @@ function acAssetNote(){
   if (on) on.addEventListener('click', function(){
     var cb = document.getElementById('ac_withall');
     if (cb){ cb.checked = true; accRun();
-      cb.scrollIntoView({behavior:'smooth', block:'center'}); }
+      if (typeof revealEl==='function') revealEl(cb); cb.scrollIntoView({behavior:'smooth', block:'center'}); }
   });
 }
 
@@ -5879,7 +6015,7 @@ function accToInput(){
   var mk=document.getElementById('a_sv_from21');
   if(mk) mk.value=String(Math.round(v));
   el.dispatchEvent(new Event('input',{bubbles:true}));
-  el.scrollIntoView({behavior:'smooth',block:'center'});
+  if(typeof revealEl==='function') revealEl(el); el.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
 function analyze(list){
@@ -6065,7 +6201,7 @@ function pfInfoRender(key, list){
     var el=document.getElementById('ac_rate'); if(!el) return;
     var m=document.getElementById('ac_rate_src'); if(m) m.value='pf';
     el.value=(window.__pfNet!=null?window.__pfNet:a0.net).toFixed(2); accRun();
-    el.scrollIntoView({behavior:'smooth',block:'center'});
+    if(typeof revealEl==='function') revealEl(el); el.scrollIntoView({behavior:'smooth',block:'center'});
   });
 }
 
@@ -6393,7 +6529,7 @@ function styBoot(){
       sel.value=k; sel.dispatchEvent(new Event('change',{bubbles:true}));
       var n=document.getElementById('sty_pick_note');
       if(n) n.innerHTML='✅ 2-3-1 에 넣었습니다';
-      try{ if(typeof showPart==='function') showPart('2', false); }catch(err){}
+      try{ if(typeof showPart==='function') showPart('2', false); if(typeof subShow==='function') subShow('2','3',false); }catch(err){}
       setTimeout(function(){ if(sel.scrollIntoView) sel.scrollIntoView({block:'center'}); }, 60);
       return;
     }
@@ -6516,7 +6652,7 @@ function payBoot(){
       var r=payResult(payLoad()), sel=document.getElementById('pfSelect'); if(!r||!sel) return;
       sel.value=r.key; sel.dispatchEvent(new Event('change',{bubbles:true}));
       var n=document.getElementById('pay_pick_note'); if(n) n.innerHTML='✅ 2-3-1 에 넣었습니다';
-      try{ if(typeof showPart==='function') showPart('2', false); }catch(err){}
+      try{ if(typeof showPart==='function') showPart('2', false); if(typeof subShow==='function') subShow('2','3',false); }catch(err){}
       setTimeout(function(){ if(sel.scrollIntoView) sel.scrollIntoView({block:'center'}); }, 60);
       return;
     }
