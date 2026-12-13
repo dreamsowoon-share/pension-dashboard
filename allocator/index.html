@@ -30,6 +30,12 @@ input.pc{width:64px;background:#0d1117;color:var(--tx);border:1px solid var(--li
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
 .seg button{background:#0d1117;color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
 .seg button.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
+.mblk{border:1px solid var(--line);border-radius:12px;padding:4px 12px 10px;margin:10px 0}
+.mblk.use{border-color:#1f6feb;box-shadow:inset 0 0 0 1px #1f6feb}
+.mblk.off{opacity:.55}
+.mhd{font-size:15px;margin:10px 0 4px}
+.usetag{font-size:12.5px;font-weight:700;color:#3fb950;margin-left:6px}
+#acctTbl .l,#manResTbl .l,#manTbl .l{white-space:nowrap}
 .btn{background:#238636;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer}
 .btn.gray{background:#30363d}
 .btn.blue{background:#1f6feb}
@@ -183,6 +189,14 @@ input[type=range]{width:100%}
 
 <section class="card step" id="s3">
 <h2>③ 어느 계좌에 무엇을 담을까</h2>
+<div class="callout c-info" id="s3intro">💡 이 칸은 내 돈을 <b>지수 · 커버드콜 · 안전</b> 세 바구니로 나눈 뒤, <b>세금이 적은 계좌부터</b> 채우는 표예요.<br>
+<span class="mut">어떻게 나눌지 먼저 고르세요 — 고른 쪽 금액이 ④ 절세·일반과 ⑤ 결과로 이어져요. 두 표는 늘 같이 보여서 비교할 수 있어요.</span></div>
+<div class="seg" id="manSeg">
+  <button data-v="rule">📏 규칙대로 하기</button>
+  <button data-v="man">✋ 직접 나누기</button>
+</div>
+<div class="mblk" id="blkRule">
+<h3 class="mhd">📏 규칙대로 하기 <span class="usetag" id="tagRule"></span></h3>
 <div class="callout c-info">
 <b>담는 규칙 (세 권 공통)</b><br>
 · <b>해외 ETF·해외 커버드콜</b> → 절세계좌(연금저축·IRP·ISA). 일반계좌에선 매매차익·분배금이 모두 배당소득 15.4%<br>
@@ -192,12 +206,15 @@ input[type=range]{width:100%}
 </div>
 <div id="acctBars"></div>
 <div class="tblwrap"><table id="acctTbl"></table></div>
-<h3 style="font-size:15px;margin:16px 0 4px">✋ 계좌별 배분 정하기</h3>
-<div class="seg" id="manSeg">
-  <button data-v="rule">📏 규칙대로</button>
-  <button data-v="man">✋ 계좌별로 직접 나누기</button>
+<div id="ruleCmp"></div>
 </div>
+<div class="mblk" id="blkMan">
+<h3 class="mhd">✋ 직접 나누기 <span class="usetag" id="tagMan"></span></h3>
 <div id="manBox"></div>
+<div id="manBars"></div>
+<div class="tblwrap"><table id="manResTbl"></table></div>
+<div id="manAfter"></div>
+</div>
 <details class="noprint">
 <summary>✏️ 역할별 ETF 바꾸기</summary>
 <div class="mut">절세계좌용과 일반계좌용을 따로 고릅니다. 두 번째 칸을 고르면 첫 칸과 나눠 담아요.</div>
@@ -624,22 +641,18 @@ function render(){
   $('ruleOrder').innerHTML = st.phase === 'draw'
     ? '<b>꺼내 쓰는 시기</b>: 절세계좌에 <b>커버드콜 → 채권·현금 → 대표지수</b> 순으로 먼저 담고, 남는 몫은 일반계좌의 국내 상품으로'
     : '<b>모으는 시기</b>: 절세계좌에 <b>대표지수 → 커버드콜 → 채권·현금</b> 순으로 먼저 담고, 남는 몫은 일반계좌의 국내 상품으로';
-  var bars = '';
-  ACCTS.forEach(function(a){
-    var t = r.acc[a].amt; if (t <= 0) return;
-    var Hh = r.al.H[a];
-    bars += '<div style="margin-top:8px"><span class="dot" style="background:var(--' + a + ')"></span><b>' + ACCT_NAME[a] + '</b> ' + won(t) + '</div><div class="bar">' +
-      barHtml([[Hh.G/t*100,'var(--G)','지수'],[Hh.C/t*100,'var(--C)','커버드콜'],[Hh.S/t*100,'var(--S)','안전']]) + '</div>';
-  });
-  $('acctBars').innerHTML = bars;
-  var th = '<tr><th class="l">계좌</th><th>대표지수</th><th>커버드콜</th><th>채권·현금</th><th>합계</th><th>연 분배금</th></tr>';
-  ACCTS.forEach(function(a){
-    var H2 = r.al.H[a], t = r.acc[a].amt; if (t <= 0) return;
-    th += '<tr><td class="l"><span class="dot" style="background:var(--' + a + ')"></span>' + ACCT_NAME[a] + '</td><td>' + won(H2.G) + '</td><td>' + won(H2.C) + '</td><td>' + won(H2.S) + '</td><td>' + won(t) + '</td><td>' + won(r.acc[a].dist) + '</td></tr>';
-  });
-  th += '<tr class="sum"><td class="l">합계</td><td>' + won(sumRole(r,'G')) + '</td><td>' + won(sumRole(r,'C')) + '</td><td>' + won(sumRole(r,'S')) + '</td><td>' + won(r.T) + '</td><td>' + won(r.distY) + '</td></tr>';
-  $('acctTbl').innerHTML = th;
-  renderMan(view, r);
+  /* v31.96 두 방식을 늘 같이 — 규칙대로(r0) · 직접 나누기(r1) · 고른 쪽(r)이 ④·⑤ 로 */
+  var r0 = r.manual ? compute(Object.assign({}, st, { manual:false })) : r;
+  var r1 = r.manual ? r : compute(Object.assign({}, st, { manual:true, mm:st.mm || manDefault(r.al0) }));
+  $('acctBars').innerHTML = acctBarsHtml(r0);
+  $('acctTbl').innerHTML = acctTblHtml(r0);
+  $('manBars').innerHTML = acctBarsHtml(r1);
+  $('manResTbl').innerHTML = acctTblHtml(r1);
+  $('blkRule').className = 'mblk ' + (r.manual ? 'off' : 'use');
+  $('blkMan').className = 'mblk ' + (r.manual ? 'use' : 'off');
+  $('tagRule').textContent = r.manual ? '' : '✅ 지금 이것으로 계산 중';
+  $('tagMan').textContent = r.manual ? '✅ 지금 이것으로 계산 중' : '';
+  renderMan(view, r, r0, r1);
   renderPick(); renderYld();
 
   /* ④ 신호등 */
@@ -696,6 +709,24 @@ function render(){
   homeSummary(view, r, rec, mp);
   save();
   setTimeout(tellSize, 0);
+}
+function acctBarsHtml(r){
+  var bars = '';
+  ACCTS.forEach(function(a){
+    var t = r.acc[a].amt; if (t <= 0) return;
+    var Hh = r.al.H[a];
+    bars += '<div style="margin-top:8px"><span class="dot" style="background:var(--' + a + ')"></span><b>' + ACCT_NAME[a] + '</b> ' + won(t) + '</div><div class="bar">' +
+      barHtml([[Hh.G/t*100,'var(--G)','지수'],[Hh.C/t*100,'var(--C)','커버드콜'],[Hh.S/t*100,'var(--S)','안전']]) + '</div>';
+  });
+  return bars;
+}
+function acctTblHtml(r){
+  var th = '<tr><th class="l">계좌</th><th>대표지수</th><th>커버드콜</th><th>채권·현금</th><th>합계</th><th>연 분배금</th></tr>';
+  ACCTS.forEach(function(a){
+    var H2 = r.al.H[a], t = r.acc[a].amt; if (t <= 0) return;
+    th += '<tr><td class="l"><span class="dot" style="background:var(--' + a + ')"></span>' + ACCT_NAME[a] + '</td><td>' + won(H2.G) + '</td><td>' + won(H2.C) + '</td><td>' + won(H2.S) + '</td><td>' + won(t) + '</td><td>' + won(r.acc[a].dist) + '</td></tr>';
+  });
+  return th + '<tr class="sum"><td class="l">합계</td><td>' + won(sumRole(r,'G')) + '</td><td>' + won(sumRole(r,'C')) + '</td><td>' + won(sumRole(r,'S')) + '</td><td>' + won(r.T) + '</td><td>' + won(r.distY) + '</td></tr>';
 }
 function sumRole(r, role){ var s = 0; ACCTS.forEach(function(a){ s += r.al.H[a][role]; }); return s; }
 function kpi(t, v){ return '<div class="kpi"><div class="t">' + t + '</div><div class="big" style="font-size:18px">' + v + '</div></div>'; }
@@ -754,36 +785,33 @@ function easyText(st, view, r, rec, mp){
   return t;
 }
 
-function renderMan(view, r){
+function renderMan(view, r, r0, r1){
   segOn('manSeg', r.manual ? 'man' : 'rule');
   var tg = r.target, tName = view.preset === 'custom' ? '목표(' + pct(tg.pct, 2) + ')' : view.preset + '% 목표';
   var cmp = function(m){ var d = m - tg.M;
     return tName + ' 매달 <b>' + won(tg.M) + '</b>' + (Math.abs(d) < 0.005 ? '와 같아요' : '보다 <b>' + won(Math.abs(d)) + (d > 0 ? ' 많아요' : ' 모자라요') + '</b>'); };
-  if (!r.manual){
-    $('manBox').innerHTML = r.T > 0 ? '<div class="callout c-info" id="manCmp">📏 위 규칙대로 담으면 매달 <b>' + won(r.distM) + '</b> (분배율 ' + pct(r.yieldPct, 2) + ') → ' + cmp(r.distM) +
-      '<br><span class="mut">«✋ 계좌별로 직접 나누기»를 누르면 계좌마다 비율을 바꿔 볼 수 있어요(처음엔 지금 규칙대로 채워져 있어요).</span></div>' : '';
-    return;
-  }
+  var d0 = r0.distM - tg.M;
+  $('ruleCmp').innerHTML = r0.T > 0 ? '<div class="callout ' + (d0 >= -0.005 ? 'c-ok' : 'c-warn') + '">📏 규칙대로 담으면 매달 <b>' + won(r0.distM) + '</b> (분배율 ' + pct(r0.yieldPct, 2) + ') → ' + cmp(r0.distM) + '</div>' : '';
   var f1 = function(v){ return Math.round(v*10)/10; };
-  var h = '<div class="mut">계좌마다 <b>대표지수·커버드콜 %</b>를 넣으세요. 채권·현금 = 100 − 둘. 손을 떼면 다시 계산돼요.</div>' +
+  var h = '<div class="mut">계좌마다 <b>대표지수·커버드콜 %</b>를 넣으세요. 채권·현금 = 100 − 둘. 손을 떼면 다시 계산되고, 고치면 «✋ 직접 나누기»로 바뀌어요.' +
+    (st.mm ? '' : ' (처음엔 규칙대로 값이 채워져 있어요)') + '</div>' +
     '<div class="tblwrap"><table id="manTbl"><tr><th class="l">계좌</th><th>잔액</th><th>대표지수 %</th><th>커버드콜 %</th><th>채권·현금</th><th>월 분배금</th></tr>';
-  var tot = { bal:0, G:0, C:0, S:0, dist:0 };
-  r.man.forEach(function(x){
+  r1.man.forEach(function(x){
     if (x.bal <= 0) return;
-    ['bal','G','C','S','dist'].forEach(function(k){ tot[k] += x[k]; });
     var col = x.acct === 'rp' ? 'irp' : x.acct;
     h += '<tr><td class="l"><span class="dot" style="background:var(--' + col + ')"></span>' + MAN_NAME[x.acct] + '</td><td>' + won(x.bal) + '</td>' +
-      '<td><input type="number" class="pc" min="0" max="100" step="1" data-man="' + x.acct + '|G" value="' + f1(x.p.G) + '"><div class="mut">' + won(x.G) + '</div></td>' +
-      '<td><input type="number" class="pc" min="0" max="100" step="1" data-man="' + x.acct + '|C" value="' + f1(x.p.C) + '"><div class="mut">' + won(x.C) + '</div></td>' +
-      '<td>' + f1(x.p.S) + '%<div class="mut">' + won(x.S) + '</div></td><td>' + won(x.dist/12) + '</td></tr>';
+      '<td><input type="number" class="pc" min="0" max="100" step="1" data-man="' + x.acct + '|G" value="' + f1(x.p.G) + '"></td>' +
+      '<td><input type="number" class="pc" min="0" max="100" step="1" data-man="' + x.acct + '|C" value="' + f1(x.p.C) + '"></td>' +
+      '<td>' + f1(x.p.S) + '%</td><td>' + won(x.dist/12) + '</td></tr>';
   });
-  h += '<tr class="sum"><td class="l">합계</td><td>' + won(tot.bal) + '</td><td>' + won(tot.G) + '</td><td>' + won(tot.C) + '</td><td>' + won(tot.S) + '</td><td>' + won(tot.dist/12) + '</td></tr></table></div>';
-  var d = r.distM - tg.M;
-  h += '<div class="callout ' + (d >= -0.005 ? 'c-ok' : 'c-warn') + '" id="manCmp">✋ 내가 나눈 대로 하면 매달 <b class="big">' + won(r.distM) + '</b> (분배율 ' + pct(r.yieldPct, 2) + ') → ' + cmp(r.distM) + '</div>';
-  if (r.warn.indexOf('irp') >= 0) h += '<div class="callout c-bad">⚠️ IRP·퇴직연금의 채권·현금이 <b>' + pct(r.al.bal.irp > 0 ? r.al.H.irp.S/r.al.bal.irp*100 : 0) + '</b>예요. 퇴직연금 계좌는 <b>안전자산 30% 이상</b>이어야 해요(위험자산 70% 한도).</div>';
-  if (r.warn.indexOf('genForeign') >= 0) h += '<div class="callout c-warn">⚠️ 일반계좌에 <b>해외 ETF</b>가 들어가요. 일반계좌에선 매매차익·분배금이 모두 배당소득 15.4%라 절세계좌로 옮기는 게 좋아요.</div>';
-  h += '<button class="btn gray" id="btnManReset">🔄 규칙대로 되돌리기</button>';
+  h += '</table></div><div class="mut" style="margin-top:6px">▼ 내가 나눈 대로 담으면 계좌마다 이렇게 돼요</div>';
   $('manBox').innerHTML = h;
+  var d1 = r1.distM - tg.M, a = '';
+  a += '<div class="callout ' + (d1 >= -0.005 ? 'c-ok' : 'c-warn') + '" id="manCmp">✋ 내가 나눈 대로 하면 매달 <b class="big">' + won(r1.distM) + '</b> (분배율 ' + pct(r1.yieldPct, 2) + ') → ' + cmp(r1.distM) + '</div>';
+  if (r1.warn.indexOf('irp') >= 0) a += '<div class="callout c-bad">⚠️ IRP·퇴직연금의 채권·현금이 <b>' + pct(r1.al.bal.irp > 0 ? r1.al.H.irp.S/r1.al.bal.irp*100 : 0) + '</b>예요. 퇴직연금 계좌는 <b>안전자산 30% 이상</b>이어야 해요(위험자산 70% 한도).</div>';
+  if (r1.warn.indexOf('genForeign') >= 0) a += '<div class="callout c-warn">⚠️ 일반계좌에 <b>해외 ETF</b>가 들어가요. 일반계좌에선 매매차익·분배금이 모두 배당소득 15.4%라 절세계좌로 옮기는 게 좋아요.</div>';
+  a += '<button class="btn gray" id="btnManReset">🔄 규칙대로 값으로 다시 채우기</button>';
+  $('manAfter').innerHTML = a;
 }
 
 /* ===== 이벤트 ===== */
@@ -807,8 +835,8 @@ function bind(){
   /* 금액 칸은 손을 떼면 콤마를 붙인다(치는 중에는 커서가 튀지 않게 그대로) */
   document.addEventListener('change', function(e){
     var t = e.target; if (!t) return;
-    if (t.dataset && t.dataset.man){ var k = t.dataset.man.split('|'); st.mm = st.mm || {}; st.mm[k[0]] = st.mm[k[0]] || {G:0,C:0};
-      st.mm[k[0]][k[1]] = Math.max(0, Math.min(100, +t.value || 0)); render(); return; }
+    if (t.dataset && t.dataset.man){ var k = t.dataset.man.split('|'); if (!st.mm) st.mm = manDefault(compute(st).al0); st.mm[k[0]] = st.mm[k[0]] || {G:0,C:0};
+      st.mm[k[0]][k[1]] = Math.max(0, Math.min(100, +t.value || 0)); st.manual = true; render(); return; }
     if (MONEY.indexOf(t.id) < 0) return;
     var d = String(t.value).replace(/[^0-9]/g, ''); t.value = d === '' ? '' : (+d).toLocaleString('ko-KR');
   });
