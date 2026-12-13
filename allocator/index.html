@@ -382,6 +382,11 @@ function movePlan(st){
   }
   return { reserve:reserve, movable:movable, rows:out, stuck:left > 0.5 ? left : 0 };
 }
+/* 모자란 생활비 문구 — 적립기엔 월급으로 채우는 중이라 «지금 모자람»이 아니라 «퇴직 뒤 모자랄 돈»(참고) */
+function gapView(st, r){
+  if (st.phase !== 'draw') return { save:true, label:'퇴직 뒤 모자랄 생활비', value:r.gapNow };
+  return { save:false, label:'모자란 생활비', value:r.gapNow };
+}
 /* ===== ENGINE END ===== */
 
 /* ===== 화면 ===== */
@@ -488,8 +493,13 @@ function render(){
   $('vG').textContent = st.cG; $('vC').textContent = st.cC; $('vS2').textContent = Math.max(0, 100 - st.cG - st.cC) + '%';
 
   /* ① 요약 */
-  $('s1sum').innerHTML = '총자산 <b>' + won(r.T) + '</b> · 지금 모자란 생활비 <b>월 ' + won(r.gapNow) + '</b>' +
-    (num(st.np) && num(st.age) < r.npAge ? ' · 국민연금 받기 시작한 뒤(' + r.npAge + '세~) <b>월 ' + won(r.gapAfter) + '</b>' : '');
+  var gv = gapView(st, r);
+  $('s1sum').innerHTML = gv.save
+    ? '총자산 <b>' + won(r.T) + '</b> · 🌱 지금은 월급으로 생활비를 채우는 중 → 분배금은 쓰지 않고 다시 투자' +
+      '<br><span class="mut">참고: 퇴직 뒤' + (num(st.np) && num(st.age) < r.npAge ? ' (국민연금 전)' : '') + ' 모자랄 생활비 월 ' + won(r.gapNow) +
+      (num(st.np) && num(st.age) < r.npAge ? ' · ' + r.npAge + '세~ 월 ' + won(r.gapAfter) : '') + '</span>'
+    : '총자산 <b>' + won(r.T) + '</b> · 지금 모자란 생활비 <b>월 ' + won(r.gapNow) + '</b>' +
+      (num(st.np) && num(st.age) < r.npAge ? ' · 국민연금 받기 시작한 뒤(' + r.npAge + '세~) <b>월 ' + won(r.gapAfter) + '</b>' : '');
 
   /* ② 필요 분배율 */
   var h = '';
@@ -562,7 +572,7 @@ function render(){
     kpi('고른 틀', view.preset === 'custom' ? '직접 (' + m.G + '·' + m.C + '·' + m.S + ')' : view.preset + '% ' + {4:'성장형',6:'균형형',8:'공격형'}[view.preset]) +
     kpi('예상 분배금 (세전)', '월 ' + won(r.distM) + '') +
     kpi('대략 세후', '월 ' + won(aftM) + '') +
-    kpi('모자란 생활비', '월 ' + won(r.gapNow) + '') +
+    kpi(gapView(st, r).label, '월 ' + won(r.gapNow)) +
     kpi('예상 분배율', pct(r.yieldPct, 2));
   var ft = '<tr><th class="l">계좌</th><th class="l">역할</th><th class="l">ETF</th><th>금액</th><th>계좌 안 비중</th><th>분배율</th><th>월 분배금</th></tr>';
   ACCTS.forEach(function(a){
@@ -701,7 +711,7 @@ function go(id){
   if (EMB){ tellSize(); try { window.parent.__allocTop(); } catch(e){} } else window.scrollTo(0, 0);
 }
 function homeSummary(view, r, rec, mp){
-  $('hv1').innerHTML = r.T > 0 ? (st.couple ? '👫 부부 합산' : '👤 본인만') + ' · ' + (st.phase === 'draw' ? '💸 인출기' : '🌱 적립기') + ' · 총자산 <b>' + won(r.T) + '</b><br>모자란 생활비 <b>월 ' + won(r.gapNow) + '</b>' : '<span class="mut">아직 비어 있어요 — 눌러서 채우기</span>';
+  $('hv1').innerHTML = r.T > 0 ? (st.couple ? '👫 부부 합산' : '👤 본인만') + ' · ' + (st.phase === 'draw' ? '💸 인출기' : '🌱 적립기') + ' · 총자산 <b>' + won(r.T) + '</b><br>' + (st.phase === 'draw' ? '모자란 생활비 <b>월 ' + won(r.gapNow) + '</b>' : '지금은 월급으로 채우는 중 · 분배금은 재투자') : '<span class="mut">아직 비어 있어요 — 눌러서 채우기</span>';
   $('hv2').innerHTML = (view.preset === 'custom' ? '✋ 직접' : (view.preset === rec.key ? '⭐ ' : '') + view.preset + '% ' + {4:'성장형',6:'균형형',8:'공격형'}[view.preset]) +
     '<br>지수 ' + r.mix.G + ' · 커버드콜 ' + r.mix.C + ' · 안전 ' + r.mix.S;
   var parts = []; ACCTS.forEach(function(a){ if (r.acc[a].amt > 0) parts.push(ACCT_NAME[a] + ' ' + won(r.acc[a].amt)); });
