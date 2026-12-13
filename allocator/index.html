@@ -191,6 +191,7 @@ input[type=range]{width:100%}
 <h2>③ 어느 계좌에 무엇을 담을까</h2>
 <div class="callout c-info" id="s3intro">💡 이 칸은 내 돈을 <b>지수 · 커버드콜 · 안전</b> 세 바구니로 나눈 뒤, <b>세금이 적은 계좌부터</b> 채우는 표예요.<br>
 <span class="mut">어떻게 나눌지 먼저 고르세요 — 고른 쪽 금액이 ④ 절세·일반과 ⑤ 결과로 이어져요. 두 표는 늘 같이 보여서 비교할 수 있어요.</span></div>
+<div id="bucketBox"></div>
 <div class="seg" id="manSeg">
   <button data-v="rule">📏 규칙대로 하기</button>
   <button data-v="man">✋ 직접 나누기</button>
@@ -644,6 +645,7 @@ function render(){
   /* v31.96 두 방식을 늘 같이 — 규칙대로(r0) · 직접 나누기(r1) · 고른 쪽(r)이 ④·⑤ 로 */
   var r0 = r.manual ? compute(Object.assign({}, st, { manual:false })) : r;
   var r1 = r.manual ? r : compute(Object.assign({}, st, { manual:true, mm:st.mm || manDefault(r.al0) }));
+  $('bucketBox').innerHTML = bucketHtml(r0);
   $('acctBars').innerHTML = acctBarsHtml(r0);
   $('acctTbl').innerHTML = acctTblHtml(r0);
   $('manBars').innerHTML = acctBarsHtml(r1);
@@ -709,6 +711,25 @@ function render(){
   homeSummary(view, r, rec, mp);
   save();
   setTimeout(tellSize, 0);
+}
+/* v31.97 🧺 세 바구니 계산 — 총자산 × 틀 비율 (늘 «규칙대로» 기준) · IRP 30% 로 바뀌면 «맞춘 뒤» 칸 */
+function bucketHtml(r){
+  if (!(r.T > 0)) return '';
+  var adj = r.al.adjusted > 0.5, dist = { G:0, C:0, S:0 };
+  r.rows.forEach(function(x){ dist[x.role] += x.dist; });
+  var h = '<h3 class="mhd">🧺 세 바구니에 얼마씩 — 규칙대로 담으면</h3>' +
+    '<div class="mut">총자산 <b>' + won(r.T) + '</b> × ② 고른 틀 비율' + (adj ? ' → IRP 안전자산 30% 맞추기' : '') + '</div>' +
+    '<div class="tblwrap"><table id="bucketTbl"><tr><th class="l">바구니</th><th>비율</th><th>금액</th>' + (adj ? '<th>IRP 30% 맞춘 뒤</th>' : '') + '<th>월 분배금 (세전)</th></tr>';
+  var tot = 0;
+  ['G','C','S'].forEach(function(k){
+    var amt = r.T * r.mix[k] / 100, real = sumRole(r, k);
+    h += '<tr><td class="l"><span class="dot" style="background:var(--' + k + ')"></span>' + ROLE_NAME[k] + '</td><td>' + pct(r.mix[k]) + '</td><td>' + won(amt) + '</td>' +
+      (adj ? '<td>' + won(real) + '</td>' : '') + '<td>' + won(dist[k]/12) + '</td></tr>';
+    tot += amt;
+  });
+  h += '<tr class="sum"><td class="l">합계</td><td>100%</td><td>' + won(tot) + '</td>' + (adj ? '<td>' + won(r.T) + '</td>' : '') + '<td>' + won(r.distM) + '</td></tr></table></div>';
+  if (adj) h += '<div class="mut">IRP는 법으로 30% 이상을 채권·현금에 둬야 해서, 틀보다 채권·현금이 ' + won(r.al.adjusted) + ' 늘고 그만큼 대표지수·커버드콜이 줄었어요.</div>';
+  return h + '<div class="mut" style="margin-top:4px">이 금액을 어느 계좌에 담을지 아래에서 고르세요.</div>';
 }
 function acctBarsHtml(r){
   var bars = '';
