@@ -59,7 +59,16 @@ summary{cursor:pointer;color:var(--G)}
 input[type=range]{width:100%}
 .mut{color:var(--mut);font-size:13px}
 .foot{color:var(--mut);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
-@media print{nav.steps,.noprint{display:none}body{background:#fff;color:#000}section.card{border-color:#999;background:#fff}th{background:#eee;color:#000}}
+.step{display:none}.step.show{display:block}
+#home{display:none}#home.show{display:block}
+.hcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.hcard{text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font-size:14px;line-height:1.5}
+.hcard:hover{border-color:var(--G)}
+.hcard .ht{font-size:17px;font-weight:700;margin-bottom:6px}
+.hcard .hs{color:var(--mut);font-size:13px;margin-bottom:8px}
+.hcard .hv{font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+@media print{.step,#home{display:block!important}#home{display:none!important}nav.steps,.noprint{display:none}body{background:#fff;color:#000}section.card{border-color:#999;background:#fff}th{background:#eee;color:#000}}
 </style>
 </head>
 <body>
@@ -69,6 +78,7 @@ input[type=range]{width:100%}
 <div id="privNote" class="callout c-warn" style="display:none">⚠️ 이 브라우저에서는 값이 저장되지 않습니다(비공개 창일 수 있어요). 화면을 닫으면 넣은 값이 사라집니다.</div>
 
 <nav class="steps noprint">
+  <button data-go="home">🏠 처음으로</button>
   <button data-go="s1">① 내 상황</button>
   <button data-go="s2">② 성장:배당</button>
   <button data-go="s3">③ 계좌별 배분</button>
@@ -82,8 +92,19 @@ input[type=range]{width:100%}
   <button class="btn gray" id="btnPrint">🖨️ 인쇄·PDF</button>
 </div>
 
+<!-- 🏠 -->
+<div id="home">
+<div class="hcards">
+  <button class="hcard" data-go="s1"><div class="ht">① 내 상황</div><div class="hs">나이·생활비·국민연금·계좌별 잔액</div><div class="hv" id="hv1"></div></button>
+  <button class="hcard" data-go="s2"><div class="ht">② 성장 : 배당</div><div class="hs">대표지수·커버드콜·채권 비율 (4·6·8%)</div><div class="hv" id="hv2"></div></button>
+  <button class="hcard" data-go="s3"><div class="ht">③ 계좌별 배분</div><div class="hs">연금저축·IRP·ISA·일반에 무엇을</div><div class="hv" id="hv3"></div></button>
+  <button class="hcard" data-go="s4"><div class="ht">④ 절세·일반 나누기</div><div class="hs">세금·건보 신호등 · 이사 계획</div><div class="hv" id="hv4"></div></button>
+  <button class="hcard" data-go="s5"><div class="ht">⑤ 결과</div><div class="hs">계좌 × ETF 한 장 · 🔰 쉽게 풀어보기</div><div class="hv" id="hv5"></div></button>
+</div>
+</div>
+
 <!-- ① -->
-<section class="card" id="s1">
+<section class="card step" id="s1">
 <h2>① 내 상황 넣기</h2>
 <div class="mut">금액은 모두 <b>만원</b> 단위예요. 부부라면 <b>두 사람 합계</b>로 넣고 아래 «부부»를 켜 주세요.</div>
 <div class="seg" id="phaseSeg">
@@ -115,11 +136,10 @@ input[type=range]{width:100%}
 <div class="mut">이 돈만큼 «일반계좌 → 절세계좌 이사» 한도가 줄어들어요.</div>
 </details>
 <div id="s1sum" class="callout c-info"></div>
-<div class="row noprint"><button class="btn blue" data-go="s2">다음 ▶ 성장:배당 비율</button></div>
 </section>
 
 <!-- ② -->
-<section class="card" id="s2">
+<section class="card step" id="s2">
 <h2>② 성장 : 배당 비율 정하기</h2>
 <div id="rateBox"></div>
 <div class="mut" style="margin-top:8px">아래에서 고르세요. 책(12월)의 세 가지 틀이에요. 추천은 ⭐ 표시.</div>
@@ -144,11 +164,10 @@ input[type=range]{width:100%}
 <span class="dot" style="background:var(--C)"></span><b>커버드콜</b>: 그 엔진에서 매달 현금을 뽑는 파이프라인 ·
 <span class="dot" style="background:var(--S)"></span><b>채권·현금</b>: 하락장에서 흔들림을 받쳐 주는 수비수
 </div>
-<div class="row noprint"><button class="btn blue" data-go="s3">다음 ▶ 계좌별 배분</button></div>
 </section>
 
 <!-- ③ -->
-<section class="card" id="s3">
+<section class="card step" id="s3">
 <h2>③ 어느 계좌에 무엇을 담을까</h2>
 <div class="callout c-info">
 <b>담는 규칙 (세 권 공통)</b><br>
@@ -170,11 +189,10 @@ input[type=range]{width:100%}
 <div class="tblwrap"><table id="yldTbl"></table></div>
 <button class="btn gray" id="btnYldReset">가정값 처음으로</button>
 </details>
-<div class="row noprint"><button class="btn blue" data-go="s4">다음 ▶ 절세·일반 나누기</button></div>
 </section>
 
 <!-- ④ -->
-<section class="card" id="s4">
+<section class="card step" id="s4">
 <h2>④ 절세계좌와 일반계좌 나누기</h2>
 <div id="sigBox"></div>
 <h3 style="font-size:15px;margin:14px 0 4px">🚚 일반계좌 → 절세계좌 «이사» 계획</h3>
@@ -188,11 +206,10 @@ input[type=range]{width:100%}
 4) 여윳돈 범위에서만 옮긴다<br>
 · 소득이 없는 은퇴자는 IRP를 새로 못 열어요 → 연금저축 하나로 연 1,800만원 · ISA는 3년 만기마다 연금저축으로 옮기면 10%(최대 300만원) 추가 세액공제
 </div>
-<div class="row noprint"><button class="btn blue" data-go="s5">다음 ▶ 결과</button></div>
 </section>
 
 <!-- ⑤ -->
-<section class="card" id="s5">
+<section class="card step" id="s5">
 <h2>⑤ 결과</h2>
 <div class="kpis" id="kpis"></div>
 <h3 style="font-size:15px;margin:14px 0 4px">계좌 × ETF 한 장 정리</h3>
@@ -509,6 +526,7 @@ function render(){
   });
   $('needTbl').innerHTML = nt;
   $('easy').innerHTML = easyText(st, view, r, rec, mp);
+  homeSummary(view, r, rec, mp);
   save();
 }
 function sumRole(r, role){ var s = 0; ACCTS.forEach(function(a){ s += r.al.H[a][role]; }); return s; }
@@ -572,7 +590,7 @@ function easyText(st, view, r, rec, mp){
 function bind(){
   document.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.go){ $(b.dataset.go).scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    if (b.dataset.go){ go(b.dataset.go); return; }
     if (b.parentNode.id === 'phaseSeg'){ st.phase = b.dataset.v; render(); return; }
     if (b.parentNode.id === 'presetSeg'){ st.preset = b.dataset.v; if (b.dataset.v === 'custom' && !st.cG){ st.cG = 45; st.cC = 30; toForm(); } render(); return; }
     if (b.id === 'btnPickReset'){ st.pick = null; render(); return; }
@@ -594,11 +612,37 @@ function bind(){
     if (FIELDS.indexOf(t.id) >= 0 || t.id === 'couple' || t.id === 'rG' || t.id === 'rC'){ fromForm(); render(); }
   });
   document.addEventListener('change', function(e){ if (e.target.id === 'couple'){ fromForm(); render(); } });
-  $('btnExample').onclick = function(){ if (!confirm('예시값(60세 부부·생활비 300만원)으로 바꿀까요? 지금 넣은 값은 사라져요.')) return; st = JSON.parse(JSON.stringify(EXAMPLE)); toForm(); render(); };
-  $('btnFresh').onclick = function(){ if (!confirm('모든 칸을 비울까요? 지금 넣은 값은 사라져요.')) return; st = JSON.parse(JSON.stringify(BLANK)); toForm(); render(); };
+  $('btnExample').onclick = function(){ if (!confirm('예시값(60세 부부·생활비 300만원)으로 바꿀까요? 지금 넣은 값은 사라져요.')) return; var v = st.view; st = JSON.parse(JSON.stringify(EXAMPLE)); st.view = v; toForm(); render(); };
+  $('btnFresh').onclick = function(){ if (!confirm('모든 칸을 비울까요? 지금 넣은 값은 사라져요.')) return; var v = st.view; st = JSON.parse(JSON.stringify(BLANK)); st.view = v; toForm(); render(); };
   $('btnPrint').onclick = function(){ window.print(); };
 }
-load(); toForm(); bind(); render();
+var PAGES = ['home','s1','s2','s3','s4','s5'];
+var PAGE_NAME = { s1:'① 내 상황', s2:'② 성장:배당', s3:'③ 계좌별 배분', s4:'④ 절세·일반', s5:'⑤ 결과' };
+function addPagers(){
+  ['s1','s2','s3','s4','s5'].forEach(function(id, i){
+    var prev = i === 0 ? 'home' : 's' + i, next = i === 4 ? 'home' : 's' + (i + 2);
+    var d = document.createElement('div'); d.className = 'pager noprint';
+    d.innerHTML = '<button class="btn gray" data-go="' + prev + '">◀ ' + (prev === 'home' ? '🏠 처음으로' : PAGE_NAME[prev]) + '</button>' +
+                  '<button class="btn blue" data-go="' + next + '">' + (next === 'home' ? '🏠 처음으로' : PAGE_NAME[next]) + ' ▶</button>';
+    $(id).appendChild(d);
+  });
+}
+function go(id){
+  if (PAGES.indexOf(id) < 0) id = 'home';
+  PAGES.forEach(function(p){ $(p).classList.toggle('show', p === id); });
+  Array.prototype.forEach.call(document.querySelectorAll('nav.steps button'), function(b){ b.classList.toggle('on', b.dataset.go === id); });
+  st.view = id; save(); window.scrollTo(0, 0);
+}
+function homeSummary(view, r, rec, mp){
+  $('hv1').innerHTML = r.T > 0 ? (st.phase === 'draw' ? '💸 인출기' : '🌱 적립기') + ' · 총자산 <b>' + won(r.T) + '</b><br>모자란 생활비 <b>월 ' + won(r.gapNow) + '</b>' : '<span class="mut">아직 비어 있어요 — 눌러서 채우기</span>';
+  $('hv2').innerHTML = (view.preset === 'custom' ? '✋ 직접' : (view.preset === rec.key ? '⭐ ' : '') + view.preset + '% ' + {4:'성장형',6:'균형형',8:'공격형'}[view.preset]) +
+    '<br>지수 ' + r.mix.G + ' · 커버드콜 ' + r.mix.C + ' · 안전 ' + r.mix.S;
+  var parts = []; ACCTS.forEach(function(a){ if (r.acc[a].amt > 0) parts.push(ACCT_NAME[a] + ' ' + won(r.acc[a].amt)); });
+  $('hv3').innerHTML = parts.length ? parts.join(' · ') : '<span class="mut">—</span>';
+  $('hv4').innerHTML = LAMP[r.finLamp] + ' 금융소득 ' + LAMP[r.hiLamp] + ' 건보 ' + LAMP[r.penLamp] + ' 연금인출<br>이사 ' + (mp.rows.length ? mp.rows.length + '년' : '없음');
+  $('hv5').innerHTML = '월 분배금 <b>' + won(r.distM) + '</b> (세전) · 분배율 ' + pct(r.yieldPct, 2);
+}
+load(); toForm(); bind(); addPagers(); render(); go((location.hash || '').slice(1) || st.view || 'home');
 </script>
 </body>
 </html>
