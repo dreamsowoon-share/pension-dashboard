@@ -132,8 +132,8 @@ input[type=range]{width:100%}
 <h3 style="font-size:15px;margin:14px 0 4px">계좌별 지금 잔액 <span class="unit">원 · <span class="whoLbl"></span></span></h3>
 <div class="grid">
   <label class="f"><span><span class="dot" style="background:var(--sv)"></span>연금저축</span><input type="text" inputmode="numeric" class="money" id="b_sv" placeholder="0"><span class="srcl" id="src_b_sv"></span></label>
-  <label class="f"><span><span class="dot" style="background:var(--irp)"></span>IRP ①비과세 + ③과세</span><input type="text" inputmode="numeric" class="money" id="b_irp" placeholder="0"><span class="srcl" id="src_b_irp"></span></label>
-  <label class="f"><span><span class="dot" style="background:var(--irp)"></span>IRP ② 퇴직 재원</span><input type="text" inputmode="numeric" class="money" id="b_ret" placeholder="0"><span class="srcl" id="src_b_ret"></span></label>
+  <label class="f"><span><span class="dot" style="background:var(--irp)"></span>IRP <span class="unit">①+②+③ 합계</span></span><input type="text" inputmode="numeric" class="money" id="b_irpall" placeholder="0"><span class="srcl" id="src_b_irpall"></span></label>
+  <label class="f" id="retRow"><span><span class="dot" style="background:var(--irp)"></span>그중 ② 퇴직 재원 <span class="unit">연 1,500만원 선에서 빼고 셈</span></span><input type="text" inputmode="numeric" class="money" id="b_ret" placeholder="0"><span class="srcl" id="src_b_ret"></span></label>
   <label class="f"><span><span class="dot" style="background:var(--irp)"></span>퇴직연금 <span class="unit">퇴직하면 IRP로</span></span><input type="text" inputmode="numeric" class="money" id="b_rp" placeholder="0"><span class="srcl" id="src_b_rp"></span></label>
   <label class="f"><span><span class="dot" style="background:var(--isa)"></span>ISA</span><input type="text" inputmode="numeric" class="money" id="b_isa" placeholder="0"><span class="srcl" id="src_b_isa"></span></label>
   <label class="f"><span><span class="dot" style="background:var(--gen)"></span>일반계좌 (예금 포함)</span><input type="text" inputmode="numeric" class="money" id="b_gen" placeholder="0"><span class="srcl" id="src_b_gen"></span></label>
@@ -386,11 +386,11 @@ function movePlan(st){
 
 /* ===== 화면 ===== */
 var KEY = window.__ALLOC_KEY || 'pension_allocator_v1';
-var FIELDS = ['age','need','np','npAge','other','b_sv','b_irp','b_ret','b_rp','b_isa','b_gen','c_pen','c_isa'];
-var MONEY = ['need','np','other','b_sv','b_irp','b_ret','b_rp','b_isa','b_gen','c_pen','c_isa'];   /* 화면 = 원 · 저장·계산 = 만원 */
+var FIELDS = ['age','need','np','npAge','other','b_sv','b_irpall','b_ret','b_rp','b_isa','b_gen','c_pen','c_isa'];
+var MONEY = ['need','np','other','b_sv','b_irpall','b_ret','b_rp','b_isa','b_gen','c_pen','c_isa'];   /* 화면 = 원 · 저장·계산 = 만원 */
 /* 연금 대시보드 «안»에서 열리면(2부) 1부 값을 받아 온다 — 부모가 __ALLOC_EMBED·__ALLOC_KEY 를 먼저 심는다 */
 var EMB = !!window.__ALLOC_EMBED;
-var FEED_FIELDS = ['age','need','np','npAge','other','b_sv','b_irp','b_ret','b_rp','b_isa','b_gen'];
+var FEED_FIELDS = ['age','need','np','npAge','other','b_sv','b_irp','b_irpall','b_ret','b_rp','b_isa','b_gen'];
 function feedOf(){
   if (!EMB) return null;
   try { return window.parent.__allocFeed(st.couple ? 'ab' : 'a'); } catch(e){ return { err:String(e) }; }
@@ -424,10 +424,13 @@ function applyYld(){
 function curPick(){ return st.pick || JSON.parse(JSON.stringify(DEFAULT_PICK)); }
 
 function toForm(){
+  /* IRP 는 1부처럼 «합계» 한 칸(12/13) — 저장·계산은 예전대로 b_irp(①+③) + b_ret(②) */
+  st.b_irpall = (st.b_irp === '' && st.b_ret === '') ? '' : (+st.b_irp || 0) + (+st.b_ret || 0);
   FIELDS.forEach(function(f){ var v = st[f];
     if (v === undefined || v === null || v === '') { $(f).value = ''; return; }
     $(f).value = MONEY.indexOf(f) >= 0 ? Math.round(v * 10000).toLocaleString('ko-KR') : v; });
-  FEED_FIELDS.forEach(function(f){ $(f).readOnly = EMB && st.follow !== false; });
+  FEED_FIELDS.forEach(function(f){ if ($(f)) $(f).readOnly = EMB && st.follow !== false; });
+  $('retRow').style.display = (EMB && st.follow !== false) ? 'none' : '';   /* 대시보드 안에서는 ② 가 1부에서 온다 — 합계 칸 밑에 적는다 */
   $('rG').value = st.cG; $('rC').value = st.cC;
 }
 function fromForm(){
@@ -435,6 +438,7 @@ function fromForm(){
     if (MONEY.indexOf(f) >= 0){ var d = v.replace(/[^0-9]/g, ''); st[f] = d === '' ? '' : (+d) / 10000; }
     else st[f] = v === '' ? '' : +v; });
   st.cG = +$('rG').value; st.cC = Math.min(+$('rC').value, 100 - st.cG); $('rC').value = st.cC;
+  st.b_irp = st.b_irpall === '' ? '' : Math.max(0, (+st.b_irpall || 0) - (+st.b_ret || 0));
 }
 
 function segOn(id, v){ Array.prototype.forEach.call($(id).querySelectorAll('button'), function(b){ b.classList.toggle('on', b.dataset.v === v); }); }
