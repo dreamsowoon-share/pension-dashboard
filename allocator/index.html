@@ -141,10 +141,11 @@ input[type=range]{width:100%}
   <label class="f"><span><span class="dot" style="background:var(--gen)"></span>일반계좌 (예금 포함)</span><input type="text" inputmode="numeric" class="money" id="b_gen" placeholder="0"><span class="srcl" id="src_b_gen"></span></label>
 </div>
 <details>
-<summary>매년 새로 넣는 돈 (적립 중이라면)</summary>
+<summary>매년 새로 넣는 돈 (적립 중이라면) · ISA 넣은 원금</summary>
 <div class="grid" style="margin-top:6px">
   <label class="f">연금저축·IRP에 매년 넣는 돈 <span class="unit">원/년</span><input type="text" inputmode="numeric" class="money" id="c_pen" placeholder="0"></label>
   <label class="f">ISA에 매년 넣는 돈 <span class="unit">원/년</span><input type="text" inputmode="numeric" class="money" id="c_isa" placeholder="0"></label>
+  <label class="f">ISA에 지금까지 넣은 원금 <span class="unit">원 · 비우면 잔액</span><input type="text" inputmode="numeric" class="money" id="p_isa" placeholder="0"></label>
 </div>
 <div class="mut">이 돈만큼 «일반계좌 → 절세계좌 이사» 한도가 줄어들어요.</div>
 </details>
@@ -417,23 +418,33 @@ function recommend(st){
   return { key:'8', reason:'short' };
 }
 
-/* 일반계좌 → 절세계좌 이사표 */
+/* 일반계좌 → 절세계좌 이사표
+   · ISA 총한도 1억원(1인)은 «넣은 원금» 기준 — p_isa(넣은 원금)가 비어 있으면 잔액(b_isa)으로 대신
+   · 지금 ISA는 올해 연 것으로 보고 3년 의무기간 뒤(4·7·10년차…) 만기 → 연금저축으로 이전(연 1,800만원 한도와 별개)
+     → 새 ISA로 총한도 다시 시작 · 이전액 10%(1인 최대 300만원) 추가 세액공제 · 수익은 안 붙인 원금 기준 */
 function movePlan(st){
   var persons = st.couple ? 2 : 1;
+  var Y0 = num(st.thisYear) || new Date().getFullYear();
   var reserve = num(st.need) * 6;
   var movable = Math.max(0, num(st.b_gen) - reserve);
   var penRoom = Math.max(0, LIMIT.penIn*persons - num(st.c_pen));
   var isaRoomY = Math.max(0, LIMIT.isaIn*persons - num(st.c_isa));
-  var isaLeft = Math.max(0, LIMIT.isaTotal*persons - num(st.b_isa));
+  var isaUsed = num(st.p_isa) > 0 ? num(st.p_isa) : num(st.b_isa);
+  var isaCur = num(st.b_isa);
   var out = [], y = 0, left = movable;
+  if (penRoom <= 0 && isaRoomY <= 0) return { reserve:reserve, movable:movable, rows:out, stuck:left > 0.5 ? left : 0, isaUsed0:isaUsed };
   while (left > 0.5 && y < 30){
     y++;
+    var mature = 0, credit = 0;
+    if (y > 1 && (y - 1) % 3 === 0 && isaCur > 0.5){
+      mature = isaCur; credit = Math.min(mature*0.10, 300*persons);
+      isaCur = 0; isaUsed = 0;
+    }
     var p = Math.min(left, penRoom); left -= p;
-    var i = Math.min(left, isaRoomY, isaLeft); left -= i; isaLeft -= i;
-    if (p + i <= 0) break;
-    out.push({ year:y, pen:p, isa:i, left:left });
+    var i = Math.min(left, isaRoomY, Math.max(0, LIMIT.isaTotal*persons - isaUsed)); left -= i; isaUsed += i; isaCur += i;
+    out.push({ year:y, cal:Y0 + y - 1, pen:p, isa:i, mature:mature, credit:credit, left:left });
   }
-  return { reserve:reserve, movable:movable, rows:out, stuck:left > 0.5 ? left : 0 };
+  return { reserve:reserve, movable:movable, rows:out, stuck:left > 0.5 ? left : 0, isaUsed0:num(st.p_isa) > 0 ? num(st.p_isa) : num(st.b_isa) };
 }
 /* 모자란 생활비 문구 — 적립기엔 월급으로 채우는 중이라 «지금 모자람»이 아니라 «퇴직 뒤 모자랄 돈»(참고) */
 function gapView(st, r){
@@ -461,8 +472,8 @@ function needView(st, r){
 
 /* ===== 화면 ===== */
 var KEY = window.__ALLOC_KEY || 'pension_allocator_v1';
-var FIELDS = ['age','need','np','npAge','other','b_sv','b_irpall','b_ret','b_rp','b_isa','b_gen','c_pen','c_isa'];
-var MONEY = ['need','np','other','b_sv','b_irpall','b_ret','b_rp','b_isa','b_gen','c_pen','c_isa'];   /* 화면 = 원 · 저장·계산 = 만원 */
+var FIELDS = ['age','need','np','npAge','other','b_sv','b_irpall','b_ret','b_rp','b_isa','b_gen','c_pen','c_isa','p_isa'];
+var MONEY = ['need','np','other','b_sv','b_irpall','b_ret','b_rp','b_isa','b_gen','c_pen','c_isa','p_isa'];   /* 화면 = 원 · 저장·계산 = 만원 */
 /* 연금 대시보드 «안»에서 열리면(2부) 1부 값을 받아 온다 — 부모가 __ALLOC_EMBED·__ALLOC_KEY 를 먼저 심는다 */
 var EMB = !!window.__ALLOC_EMBED;
 var FEED_FIELDS = ['age','need','np','npAge','other','b_sv','b_irp','b_irpall','b_ret','b_rp','b_isa','b_gen'];
@@ -645,10 +656,13 @@ function render(){
   $('sigBox').innerHTML = sg;
   var mp = movePlan(st);
   $('moveNote').innerHTML = '일반계좌 ' + won(num(st.b_gen)) + ' − 생활비 6개월분 ' + won(mp.reserve) + ' = 옮길 수 있는 돈 <b>' + won(mp.movable) + '</b>' +
-    (mp.rows.length ? ' → <b>' + mp.rows.length + '년</b>이면 다 옮겨요.' : '') + (mp.stuck ? ' <b style="color:var(--bad)">· ISA 총한도에 막혀 ' + won(mp.stuck) + '은 일반계좌에 남아요.</b>' : '');
-  var mt = '<tr><th>해</th><th>연금저축(+IRP)</th><th>ISA</th><th>일반계좌에 남는 돈</th></tr>';
-  mp.rows.forEach(function(x){ mt += '<tr><td>' + x.year + '년차</td><td>' + won(x.pen) + '</td><td>' + won(x.isa) + '</td><td>' + won(x.left + mp.reserve) + '</td></tr>'; });
-  if (!mp.rows.length) mt += '<tr><td colspan="4" class="l">옮길 돈이 없어요(일반계좌가 생활비 6개월분 이하).</td></tr>';
+    (mp.rows.length && !mp.stuck ? ' → <b>' + mp.rows.length + '년</b>이면 다 옮겨요.' : '') + (mp.stuck ? ' <b style="color:var(--bad)">· ' + (mp.rows.length ? '30년' : '한도가 없어') + ' 안에 ' + won(mp.stuck) + '은 다 못 옮겨요.</b>' : '') +
+    '<br>ISA 총한도는 <b>넣은 원금</b> 기준 1억원' + (st.couple ? '(1인)' : '') + ' — 지금 ' + won(mp.isaUsed0) + (num(st.p_isa) > 0 ? ' 넣음' : ' (원금 칸이 비어 잔액으로 계산)') +
+    ' · 지금 ISA는 올해 열었다고 보고 <b>3년마다 만기 → 연금저축으로 이전</b>(연 1,800만원 한도와 별개) → 새 ISA로 다시 시작해요. 수익은 안 붙인 원금 기준이에요.';
+  var mt = '<tr><th>해</th><th>연금저축(+IRP)</th><th>ISA</th><th>ISA 만기 → 연금저축</th><th>일반계좌에 남는 돈</th></tr>';
+  mp.rows.forEach(function(x){ mt += '<tr><td style="white-space:nowrap">' + x.year + '년차 (' + x.cal + '년)</td><td>' + won(x.pen) + '</td><td>' + won(x.isa) + '</td><td>' +
+    (x.mature ? won(x.mature) + '<br><span class="mut">세액공제 +' + won(x.credit) + '</span>' : '—') + '</td><td>' + won(x.left + mp.reserve) + '</td></tr>'; });
+  if (!mp.rows.length) mt += '<tr><td colspan="5" class="l">옮길 돈이 없어요(일반계좌가 생활비 6개월분 이하).</td></tr>';
   $('moveTbl').innerHTML = mt;
 
   /* ⑤ 결과 */
