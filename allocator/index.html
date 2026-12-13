@@ -24,6 +24,7 @@ section.card h2{font-size:18px;margin:0 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px}
 label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mut)}
 label.f input,label.f select{margin-top:3px;background:#0d1117;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px}
+.needrow{margin-top:8px}
 input.pc{width:64px;background:#0d1117;color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:14px;text-align:right}
 .unit{font-size:12px;color:var(--mut)}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
@@ -439,6 +440,23 @@ function gapView(st, r){
   if (st.phase !== 'draw') return { save:true, label:'퇴직 뒤 모자랄 생활비', value:r.gapNow };
   return { save:false, label:'모자란 생활비', value:r.gapNow };
 }
+/* 필요한 분배율 = (월 목표 − 국민연금 − 그 밖의 월소득) × 12 ÷ 총자산 — 구간마다 한 줄
+   인출기: 지금(국민연금 받기 전이면 국민연금 0) [+ 국민연금 받는 나이부터]
+   적립기: 퇴직 뒤 국민연금 전 [+ 국민연금 뒤] (이미 국민연금 나이가 지났으면 국민연금 뒤만) */
+function needView(st, r){
+  var need = num(st.need), other = num(st.other), np = num(st.np), age = num(st.age), npAge = r.npAge, T = r.T;
+  var row = function(label, npUsed){ var g = Math.max(0, need - other - npUsed);
+    return { label:label, need:need, other:other, np:npUsed, gap:g, rate:T > 0 ? g*12/T*100 : 0 }; };
+  var rows = [], early = np > 0 && age < npAge;
+  if (st.phase === 'draw'){
+    if (early){ rows.push(row('지금 (국민연금 받기 전)', 0)); rows.push(row(npAge + '세부터 (국민연금 받은 뒤)', np)); }
+    else rows.push(row('지금', age >= npAge ? np : 0));
+  } else {
+    if (early) rows.push(row('퇴직 뒤 · 국민연금 받기 전', 0));
+    rows.push(row(np > 0 ? npAge + '세부터 · 국민연금 받은 뒤' : '퇴직 뒤', np));
+  }
+  return rows;
+}
 /* ===== ENGINE END ===== */
 
 /* ===== 화면 ===== */
@@ -555,14 +573,22 @@ function render(){
       (num(st.np) && num(st.age) < r.npAge ? ' · 국민연금 받기 시작한 뒤(' + r.npAge + '세~) <b>월 ' + won(r.gapAfter) + '</b>' : '');
 
   /* ② 필요 분배율 */
-  var h = '';
+  var h = '', nv = r.T > 0 ? needView(st, r) : [];
+  if (nv.length){
+    var mx = Math.max.apply(null, nv.map(function(x){ return x.rate; }));
+    h = '<div class="callout ' + (mx > 8 ? 'c-bad' : mx > 6 ? 'c-warn' : 'c-info') + '" id="needBox">🧮 <b>' + (st.phase === 'draw' ? '필요한 분배율' : '퇴직 뒤 필요한 분배율') + '</b>' +
+      ' <span class="mut">= (월 목표 − 국민연금 − 그 밖의 월소득) × 12 ÷ 총자산</span>';
+    nv.forEach(function(x){
+      h += '<div class="needrow">' + x.label + ' · <b class="big">' + pct(x.rate, 2) + '</b><br><span class="mut">(' + won(x.need) + ' − ' + won(x.np) + ' − ' + won(x.other) + ') × 12 ÷ ' + won(r.T) +
+           ' → 매달 필요한 돈 <b>' + won(x.gap) + '</b></span></div>';
+    });
+    h += '</div>';
+  }
   if (r.T <= 0){ h = '<div class="callout c-warn">① 에 계좌 잔액을 넣어 주세요.</div>'; }
   else if (st.phase !== 'draw'){
-    h = '<div class="callout c-ok">🌱 <b>모으는 시기</b>예요. 분배금은 생활비가 아니라 <b>주식 수를 늘리는 재투자 재원</b>이에요. ' +
+    h += '<div class="callout c-ok">🌱 <b>모으는 시기</b>예요. 분배금은 생활비가 아니라 <b>주식 수를 늘리는 재투자 재원</b>이에요. ' +
         '그래서 <b>4% 성장형</b>을 추천해요. 매달 들어오는 돈을 눈으로 확인해야 꾸준히 할 수 있다면 6% 균형형도 괜찮아요(12월 책).</div>';
   } else {
-    var cls = r.rateNow > 8 ? 'c-bad' : r.rateNow > 6 ? 'c-warn' : 'c-ok';
-    h = '<div class="callout ' + cls + '">💸 모자란 돈 <b>월 ' + won(r.gapNow) + '</b> ÷ 총자산 ' + won(r.T) + ' → 필요한 분배율 <b class="big">' + pct(r.rateNow) + '</b></div>';
     if (rec.reason === 'short') h += '<div class="callout c-bad">🚨 8% 공격형으로도 모자라요. 8%보다 높이면 원금을 헐어 나눠 주게 됩니다. <b>지출을 줄이거나</b>, 국민연금·다른 소득이 생길 때까지 <b>기한을 정해</b> 버티는 설계가 필요해요.</div>';
     if (rec.reason === 'enough') h += '<div class="callout c-ok">국민연금·다른 소득으로 생활비가 채워져요. 분배율을 낮게(4%) 두고 원금을 키우는 쪽이 유리해요.</div>';
     if (num(st.np) && num(st.age) < r.npAge && r.gapAfter < r.gapNow){
@@ -575,7 +601,8 @@ function render(){
   $('mixBar').innerHTML = barHtml([[m.G,'var(--G)','대표지수 '+m.G+'%'],[m.C,'var(--C)','커버드콜 '+m.C+'%'],[m.S,'var(--S)','채권·현금 '+m.S+'%']]);
   var tg = r.target, tName = view.preset === 'custom' ? '직접 정한 틀의 예상 분배율 ' + pct(tg.pct, 2) : view.preset + '%';
   var mn = r.T > 0 ? '<div class="callout c-info" id="targetLine">💰 총자산 <b>' + won(r.T) + '</b> × ' + tName + ' = <b>1년 ' + won(tg.Y) + '</b> · <b class="big">매달 ' + won(tg.M) + '</b> <span class="mut">(세금 떼기 전)</span>' +
-    (st.phase === 'draw' && r.gapNow > 0 ? '<br>모자란 생활비 월 ' + won(r.gapNow) + ' 보다 ' + (tg.M >= r.gapNow ? '<b>' + won(tg.M - r.gapNow) + ' 많아요</b>' : '<b>' + won(r.gapNow - tg.M) + ' 모자라요</b>') : '') +
+    nv.map(function(x){ var d = tg.M - x.gap;
+      return '<br>' + x.label + ' 필요한 매달 ' + won(x.gap) + '보다 ' + (Math.abs(d) < 0.005 ? '<b>딱 맞아요</b>' : '<b>' + won(Math.abs(d)) + (d > 0 ? ' 많아요' : ' 모자라요') + '</b>'); }).join('') +
     '<br><span class="mut">이 돈을 어느 계좌에 어떻게 담을지는 ③ «계좌별 배분 정하기»에서 고릅니다.</span></div>' : '';
   mn += '<div class="mut">규칙대로 담을 때 예상 분배율 <b>' + pct(r.rule.yieldPct, 2) + '</b> · 예상 분배금 <b>월 ' + won(r.rule.distM) + '</b> (세전) · 메인(대표지수+커버드콜) ' + (m.G + m.C) + '% : 곁들임 ' + m.S + '%</div>';
   if (r.yieldPct > 8.3) mn += '<div class="callout c-warn">⚠️ 8%가 넘는 분배는 S&P500 장기 실질 수익률(약 7%)보다 빨리 꺼내 쓰는 설계예요. «언제까지»라는 꼬리표를 붙여 두세요.</div>';
